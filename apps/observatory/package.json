@@ -1,0 +1,1 @@
+{"name":"adr-observatory","private":true,"version":"0.1.0","main":"main.cjs","scripts":{"start":"electron .","build":"vite build","dev":"vite --host 127.0.0.1","test":"node --test workspace.test.cjs"},"dependencies":{"@dagrejs/dagre":"latest","cytoscape":"^3.35.1","d3":"latest"},"devDependencies":{"@playwright/test":"latest","electron":"latest","vite":"latest"}}

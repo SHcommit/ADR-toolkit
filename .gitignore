@@ -40,3 +40,7 @@ docs/superpowers/plans/
 # Cross-process mutex file created by core/atomic_io.py's directory lock
 # during create/exception/supersede -- a runtime artifact, not source.
 .adr-toolkit.lock
+
+# Optional desktop companion
+apps/observatory/node_modules/
+apps/observatory/dist/
