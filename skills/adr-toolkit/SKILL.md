@@ -312,3 +312,20 @@ Node, or browser rendering.
 When `--format both` and `--output` are used together, `--output` is a file
 prefix; for example `--output build/adr-relationships` writes
 `build/adr-relationships.mmd` and `build/adr-relationships.svg`.
+
+## Visual workspace and writing flexibility
+
+For directory exploration, freeform document reading and explicit relationship
+visualization, see `docs/decision-observatory.md` in the source repository and
+`apps/observatory`. This optional companion does not change CLI validation.
+Before writing, ask whether the team wants the existing MADR workflow or an
+imported/freeform narrative. In freeform exploration, preserve headings and
+language; identify context, rationale, consequences and missing evidence without
+claiming the document conforms to toolkit schema. Keep strict toolkit generation
+and lifecycle requirements for records managed by the CLI.
+
+Organize by stable bounded context, not mutable status. Keep stable global IDs
+and review inbound links before proposing directory moves. Never infer a
+confirmed dependency solely from similar prose. Review signals should explain
+observable gaps (missing targets, duplicate IDs, absent ownership or review
+triggers); they are not an automated acceptance decision or quality score.

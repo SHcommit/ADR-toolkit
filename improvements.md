@@ -74,3 +74,10 @@ Backlog derived from `docs/adr-toolkit-audit-report.md`, operational experiences
 - [x] **PyPA license metadata 현대화** — SPDX 표현식 (`license = "MIT"`) 및 `license-files = ["LICENSE*"]` 적용 완료 (#30).
 - [x] **ruleset 설정 검증 자동화** — `scripts/verify_rulesets.py` 및 CI `ruleset-drift` job과 단위 테스트 추가로 ruleset drift 자동 검증 도입 (#26).
 - [x] **PyPI publish fail-closed 재검토** — Trusted Publisher가 안정화되어 release workflow의 `continue-on-error: true`를 제거하고 fail-closed로 전환 완료 (#22).
+
+## Open — Decision Observatory follow-up
+
+- Add explicit freeform/custom CLI profiles and nested-directory contracts with migration compatibility tests.
+- Add desktop packaging/signing, bounded traversal/cancellation and large-workspace performance tests.
+- Add typed graph legend, ancestor/descendant focus, zoom and compact mobile graph.
+- Add safe move preview with inbound-link repair, review triggers, ownership and optional metric export.
