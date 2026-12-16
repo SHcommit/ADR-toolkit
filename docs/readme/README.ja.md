@@ -1,16 +1,11 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](../../README.md) &nbsp;&nbsp;
-[한국어](README.ko.md) &nbsp;&nbsp;
-[日本語](README.ja.md) &nbsp;&nbsp;
-[简体中文](README.zh.md) &nbsp;&nbsp;
-[Français](README.fr.md) &nbsp;&nbsp;
-[Español](README.es.md) &nbsp;&nbsp;
-[Deutsch](README.de.md)
-
+  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>決定の理由を Markdown に残し、関連する文書と根拠をたどれます。</strong></p>
+<p align="center"><a href="#使い方">使い方</a> &nbsp; · &nbsp; <a href="#electron-の導入">Electron の導入</a> &nbsp; · &nbsp; <a href="#画面ガイド">画面ガイド</a> &nbsp; · &nbsp; <a href="#インストール">スキルの導入</a></p>
+
+<p align="center"><a href="../../README.md">English</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="README.fr.md">Français</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a> &nbsp; · &nbsp; <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
   <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
@@ -24,6 +19,54 @@ ADR Toolkit は agent-native な Architecture Decision Record ツールです。
 リポジトリと既存の決定を先に調べ、必要な質問を行い、承認済みの MADR として
 新しい決定を記録します。また Accepted ADR の `constraints:` と diff を照合し、
 構造的な衝突を確認します。
+
+## 使い方
+
+起動後に [docs/decisions](../decisions/) を開き、[ADR-0001](../decisions/0001-record-architecture-decisions.md) を検索します。閲覧に AI アカウントやスキルは不要です。
+
+エージェントに保存先を確認し、初期化前に作成予定のファイルを提示するよう依頼します。決済の再試行で指数バックオフを選んだ理由、代替案、欠点、関連 ADR を含む草案を作成します。トピック `retries` と担当モジュール `payments` を確認して保存を承認し、Git の差分と採択済みのルールを照合します。
+
+## Electron の導入
+
+v1.1.2 に含まれるのはスキルと Python パッケージです。macOS と Windows では Git と Node.js 22 を用意し、ターミナルまたは PowerShell で実行します。
+
+```sh
+git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
+cd ADR-toolkit
+```
+
+リポジトリのルートで [OS 別の Python 設定](../decision-observatory.md#run-locally) を済ませます。Electron は npm がインストールします。
+
+```sh
+cd apps/observatory
+npm ci
+npm run build
+npm start
+```
+
+次回はアプリのディレクトリで `npm start` を実行します。新しい端末では先に `ADR_TOOLKIT_PYTHON` を再設定してください。[検証済みのビルド](../decision-observatory.md#install-a-desktop-build) がある場合、macOS は arm64 または x64 の DMG、Windows x64 は EXE または展開済み ZIP を使います。ブロックされた場合はソースから起動します。
+
+## 画面ガイド
+
+**Settings → Language** · 表示言語は英語と韓国語です。**?** で初回ガイドを再表示できます。
+
+|画面|操作|
+|---|---|
+| **Open project** | プロジェクトの ADR 保存先を自動検出するか、指定フォルダーを索引化します。単一ファイルはプレビューのみです。 |
+| **Home · Activity** | 状態で絞り込みます。採択後 365 日を経た文書は見直し候補です。12 か月、30 日、曜日別に切り替え、棒を押すと決定日やローカル Git の変更に対応する文書を表示します。 |
+| **Decision map** | トピックは `tags`、モジュールは `module` またはフォルダー、リンクは明示的な参照に基づきます。グループを開き、Esc で戻ります。 |
+| **Search · Document** | ID や本文を検索し、状態とフォルダーで絞り込んで段落や PDF ページに移動します。画像だけの PDF は本文検索できません。Markdown の編集と移動は原本に反映され、PDF は読み取り専用です。 |
+| **Local diagnostics** | マップ下に索引時間、待ち行列、失敗、初回検索後の応答時間を表示します。ローカル索引に本文が保存されます。ブランチ変更後は更新し、保存後に索引化だけが失敗した場合は索引化のみ再試行します。 |
+
+保存先の優先順位 — `--dir` → `ADR_DIR` → `.adr-toolkit.json` (`adr_dir`) → `docs/decisions`.
+
+検索は両条件、関連候補はどちらかの条件に一致します。プレビューでパス、メタデータ、参照先を確認します。
+
+```sh
+python skills/adr-toolkit/scripts/adr.py search --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py related --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py create --input draft.json --dry-run
+```
 
 ## 機能
 
@@ -51,7 +94,7 @@ skill を探す場所へコピーまたは symlink し、対応する adapter RE
 AI harness がなくても interactive CLI を利用できます。
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py create --interactive --dir docs/decisions --json
+python skills/adr-toolkit/scripts/adr.py create --interactive --json
 ```
 
 ## 言語とリポジトリ設定
