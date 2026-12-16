@@ -25,6 +25,53 @@ Il inspecte d'abord le depot et les decisions existantes, pose seulement les
 questions necessaires, enregistre les nouvelles decisions en MADR approuve, et
 compare les diffs aux regles `constraints:` des ADR Accepted.
 
+> ADR Toolkit a été transféré de [SHcommit/ADR-toolkit](https://github.com/SHcommit/ADR-toolkit) vers [adr-toolkit/ADR-toolkit](https://github.com/adr-toolkit/ADR-toolkit). L’ancien lien redirige ici. [Voir les commits de @SHcommit](https://github.com/adr-toolkit/ADR-toolkit/commits/master/?author=SHcommit)
+
+## ADR Observatory · Télécharger
+
+**[Mac (Apple Silicon)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-arm64.dmg)** · **[Mac (Intel)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-x64.dmg)** · **[Windows (x64)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-Windows-x64.exe)**
+
+[v1.1.2 · SHA-256](https://github.com/adr-toolkit/adr-observatory-downloads/releases/tag/v1.1.2) · Aperçu · macOS non notarisé, Windows non signé
+
+### Explorer 5 001 documents
+
+L’application macOS affiche Northstar, un projet fictif de 5 000 fichiers Markdown et un PDF. Les cartes indiquent le statut actuel et les barres regroupent les décisions par mois.
+
+![Explorer 5 001 documents](../images/demo-home.png)
+
+### Rechercher dans le texte
+
+La recherche `idempotency key` trouve trois documents Markdown et un PDF. Ouvrez la décision sur les tentatives de paiement pour accéder au paragraphe qui explique comment éviter un double débit.
+
+![Rechercher dans le texte](../images/demo-search.png)
+
+<details>
+<summary>Comparer les modules</summary>
+
+Dans Modules, comparez paiements et commandes. Les lignes indiquent les références explicites entre modules.
+
+![Comparer les modules](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>Consulter les justificatifs</summary>
+
+Related decisions affiche les six documents directement liés à ADR-0001, dont le rapport de test.
+
+![Consulter les justificatifs](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>Ouvrir un résultat PDF</summary>
+
+Recherchez `original charge ID` pour ouvrir la page 2 du rapport. Trois demandes ont entraîné un seul débit.
+
+![Ouvrir un résultat PDF](../images/demo-pdf.png)
+
+</details>
+
 ## Fonctionnalites
 
 | Operation | Description |

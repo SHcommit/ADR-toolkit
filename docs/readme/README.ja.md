@@ -25,6 +25,53 @@ ADR Toolkit は agent-native な Architecture Decision Record ツールです。
 新しい決定を記録します。また Accepted ADR の `constraints:` と diff を照合し、
 構造的な衝突を確認します。
 
+> ADR Toolkit は [SHcommit/ADR-toolkit](https://github.com/SHcommit/ADR-toolkit) から [adr-toolkit/ADR-toolkit](https://github.com/adr-toolkit/ADR-toolkit) に移転しました。旧リンクからもアクセスできます。[@SHcommit のコミット履歴](https://github.com/adr-toolkit/ADR-toolkit/commits/master/?author=SHcommit)
+
+## ADR Observatory · ダウンロード
+
+**[Mac (Apple Silicon)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-arm64.dmg)** · **[Mac (Intel)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-x64.dmg)** · **[Windows (x64)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-Windows-x64.exe)**
+
+[v1.1.2 · SHA-256](https://github.com/adr-toolkit/adr-observatory-downloads/releases/tag/v1.1.2) · プレビュー版 · macOS 未公証、Windows 未署名
+
+### 5,001 件の文書を一覧する
+
+macOS 版アプリで架空のプロジェクト Northstar を開きました。Markdown 5,000 件と PDF 1 件の状態をカードで、決定日ごとの月別分布を棒グラフで確認できます。
+
+![5,001 件の文書を一覧する](../images/demo-home.png)
+
+### 本文から決定の理由を探す
+
+`idempotency key` を検索すると Markdown 3 件と PDF 1 件が見つかります。決済の再試行に関する文書を開くと、二重請求を防ぐ方法を説明した段落に移動します。
+
+![本文から決定の理由を探す](../images/demo-search.png)
+
+<details>
+<summary>モジュール別に見る</summary>
+
+Modules で決済と注文を比較します。線はモジュール間の明示的な参照です。
+
+![モジュール別に見る](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>根拠をたどる</summary>
+
+Related decisions にはテスト報告書を含む ADR-0001 の直接の関連文書 6 件が表示されます。
+
+![根拠をたどる](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>PDF の該当ページを開く</summary>
+
+`original charge ID` で報告書の 2 ページ目を開き、3 回の要求に対して請求が 1 回だったことを確認します。
+
+![PDF の該当ページを開く](../images/demo-pdf.png)
+
+</details>
+
 ## 機能
 
 | Operation | 説明 |

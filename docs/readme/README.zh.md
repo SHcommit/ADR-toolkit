@@ -24,6 +24,53 @@ ADR Toolkit 是面向 agent 的 Architecture Decision Record 工具。它会先�
 仓库和已有决策，再提出问题；用经过人工确认的 MADR 记录新决策；并把 diff
 与 Accepted ADR 中的 `constraints:` 规则进行比较，报告结构性冲突。
 
+> ADR Toolkit 已从 [SHcommit/ADR-toolkit](https://github.com/SHcommit/ADR-toolkit) 迁移至 [adr-toolkit/ADR-toolkit](https://github.com/adr-toolkit/ADR-toolkit)。原链接会自动跳转至此。[查看 @SHcommit 的提交记录](https://github.com/adr-toolkit/ADR-toolkit/commits/master/?author=SHcommit)
+
+## ADR Observatory · 下载
+
+**[Mac (Apple Silicon)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-arm64.dmg)** · **[Mac (Intel)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-x64.dmg)** · **[Windows (x64)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-Windows-x64.exe)**
+
+[v1.1.2 · SHA-256](https://github.com/adr-toolkit/adr-observatory-downloads/releases/tag/v1.1.2) · 预览版 · macOS 未公证，Windows 未签名
+
+### 浏览 5,001 份文档
+
+在 macOS 应用中打开虚构项目 Northstar，查看 5,000 份 Markdown 和 1 份 PDF 的状态卡片，并按决策日期查看月度分布。
+
+![浏览 5,001 份文档](../images/demo-home.png)
+
+### 搜索决策依据
+
+搜索 `idempotency key`，找到 3 份 Markdown 和 1 份 PDF。打开支付重试文档，直接跳转到解释如何避免重复扣款的段落。
+
+![搜索决策依据](../images/demo-search.png)
+
+<details>
+<summary>按模块浏览</summary>
+
+在 Modules 中比较支付和订单模块。连线表示跨模块的显式引用。
+
+![按模块浏览](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>追溯关联证据</summary>
+
+点击 Related decisions 查看与 ADR-0001 直接关联的 6 份文档，包括支付测试报告。
+
+![追溯关联证据](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>打开 PDF 搜索结果</summary>
+
+搜索 `original charge ID`，直达报告第 2 页，查看 3 次请求只扣款 1 次的示例。
+
+![打开 PDF 搜索结果](../images/demo-pdf.png)
+
+</details>
+
 ## 功能
 
 | Operation | 说明 |
