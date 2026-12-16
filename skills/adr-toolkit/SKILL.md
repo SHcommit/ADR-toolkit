@@ -365,8 +365,7 @@ For narrative review or source-grounded answers, also follow
 deterministic structural classifications.
 
 For directory exploration, freeform document reading and explicit relationship
-visualization, see `docs/decision-observatory.md` in the source repository and
-`apps/observatory`. This optional companion does not change CLI validation.
+visualization, see `docs/decision-observatory.md` in the public repository. This optional companion does not change CLI validation.
 Before writing, ask whether the team wants the existing MADR workflow or an
 imported/freeform narrative. In freeform exploration, preserve headings and
 language; identify context, rationale, consequences and missing evidence without

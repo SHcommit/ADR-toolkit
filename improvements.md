@@ -9,11 +9,11 @@ Concrete implementation backlog. Unscheduled product bets belong in
 
 - Evaluate opt-in local OCR for scanned evidence with explicit page and resource limits.
 
-- [ ] Public desktop adoption gate: Apple notarization and Authenticode signing, sample documentation entry point, cache recovery, recent-project/search navigation and observed outside-developer first-use tasks. Scope and evidence: docs/reports/observatory-system/open-source-review.md.
+- [ ] Public desktop adoption gate: Apple notarization and Authenticode signing, sample documentation entry point, cache recovery, recent-project/search navigation and observed outside-developer first-use tasks. Detailed review moved to the desktop repository.
 
 - [ ] report-builder optional React enhancement: this report's --react trial produced a JavaScript syntax error while native engine output passed. Investigate the canonical enhancer's global closing-body replacement with inline-script fixtures; the installed skill cache was not modified. Native report rendering is used for this deliverable.
 
-- [ ] Observatory review follow-up: CLI/desktop metadata parity, validated save and lifecycle actions, move-plan/link repair, retrieval evaluation and packaging. Acceptance criteria: docs/observatory-review.md. Google report reconciled in docs/google-research-reconciliation.md; common-core/search implementation remains pending.
+- [ ] Observatory review follow-up: CLI/desktop metadata parity, validated save and lifecycle actions, move-plan/link repair, retrieval evaluation and packaging. Desktop acceptance criteria and reports moved to the private workspace.
 
 Backlog derived from `docs/adr-toolkit-audit-report.md`, operational experiences, and developer friction analysis.
 

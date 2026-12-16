@@ -1,0 +1,7 @@
+interface:
+  display_name: "ADR Toolkit"
+  short_description: "Record and check architecture decisions in Markdown"
+  icon_small: "./assets/bookmark.png"
+  icon_large: "./assets/bookmark.png"
+  brand_color: "#7466C8"
+  default_prompt: "Use $adr-toolkit to review existing decisions and draft an ADR."

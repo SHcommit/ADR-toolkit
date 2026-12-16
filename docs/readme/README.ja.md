@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
 <h1 align="center">ADR Toolkit</h1>
 <p align="center"><strong>決定の理由を Markdown に残し、関連する文書と根拠をたどれます。</strong></p>
@@ -28,23 +28,7 @@ ADR Toolkit は agent-native な Architecture Decision Record ツールです。
 
 ## Electron の導入
 
-v1.1.2 に含まれるのはスキルと Python パッケージです。macOS と Windows では Git と Node.js 22 を用意し、ターミナルまたは PowerShell で実行します。
-
-```sh
-git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
-cd ADR-toolkit
-```
-
-リポジトリのルートで [OS 別の Python 設定](../decision-observatory.md#run-locally) を済ませます。Electron は npm がインストールします。
-
-```sh
-cd apps/observatory
-npm ci
-npm run build
-npm start
-```
-
-次回はアプリのディレクトリで `npm start` を実行します。新しい端末では先に `ADR_TOOLKIT_PYTHON` を再設定してください。[検証済みのビルド](../decision-observatory.md#install-a-desktop-build) がある場合、macOS は arm64 または x64 の DMG、Windows x64 は EXE または展開済み ZIP を使います。ブロックされた場合はソースから起動します。
+[macOS・Windows 版 ADR Observatory](https://github.com/SHcommit/adr-observatory-downloads/releases) をダウンロードします。スキル、AI アカウント、Node.js、Python は不要です。ファイルを検証し、インストール後に **Open project** を選択します。
 
 ## 画面ガイド
 

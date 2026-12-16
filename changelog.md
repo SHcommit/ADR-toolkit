@@ -4,6 +4,11 @@ Lightweight human-readable summary of meaningful repository changes.
 
 ## Unreleased
 
+- Distribute ADR Observatory independently. The public toolkit retains the skill, CLI, search engine, metadata fixtures and user guide.
+
+- Bundle the bookmark logo with standalone skills and plugin listings.
+- Label internal PRs directly and resolve fork and Dependabot PRs from GitHub metadata after CI.
+
 - Honor repository ADR paths across CLI commands, persist custom paths on fresh init, preview metadata, check related IDs before saving and search by module.
 
 - Explore shared topics and module links without paging through the map. Search single-document tags separately.

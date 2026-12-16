@@ -1,5 +1,7 @@
 # Cline CLI adapter
 
+<img src="../../skills/adr-toolkit/assets/bookmark.png" width="64" alt="ADR Toolkit bookmark" />
+
 Cline CLI installs skills through the **open Agent Skills** standard — the same
 `SKILL.md` + `skills/` convention this toolkit already ships — rather than a
 harness-specific manifest file like the Codex, Gemini, and Antigravity adapters

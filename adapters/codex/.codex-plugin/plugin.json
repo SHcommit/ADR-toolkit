@@ -1,5 +1,12 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adr-toolkit",
-  "description": "Initialize, record, and check Architecture Decision Records by inspecting the repository and existing decisions before asking questions."
+  "version": "1.1.2",
+  "description": "Initialize, record, and check Architecture Decision Records by inspecting the repository and existing decisions before asking questions.",
+  "interface": {
+    "displayName": "ADR Toolkit",
+    "shortDescription": "Record and check architecture decisions in Markdown",
+    "brandColor": "#7466C8",
+    "composerIcon": "./assets/bookmark.png",
+    "logo": "./assets/bookmark.png"
+  }
 }

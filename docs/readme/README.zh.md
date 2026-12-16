@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
 <h1 align="center">ADR Toolkit</h1>
 <p align="center"><strong>用 Markdown 记录决策理由，追溯相关文档和依据。</strong></p>
@@ -27,23 +27,7 @@ ADR Toolkit 是面向 agent 的 Architecture Decision Record 工具。它会先�
 
 ## 安装 Electron
 
-v1.1.2 仅包含技能和 Python 包。请在 macOS 或 Windows 上安装 Git 和 Node.js 22，然后在终端或 PowerShell 执行以下命令。
-
-```sh
-git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
-cd ADR-toolkit
-```
-
-在仓库根目录按[操作系统配置 Python](../decision-observatory.md#run-locally)。npm 会安装 Electron。
-
-```sh
-cd apps/observatory
-npm ci
-npm run build
-npm start
-```
-
-以后在应用目录执行 `npm start` 即可。新终端需先重新设置 `ADR_TOOLKIT_PYTHON`。如果有[已验证的安装包](../decision-observatory.md#install-a-desktop-build)，macOS 使用 arm64 或 x64 的 DMG，Windows x64 使用 EXE 或完整解压的 ZIP。若系统阻止运行，请从源码启动。
+[下载 macOS 或 Windows 版 ADR Observatory](https://github.com/SHcommit/adr-observatory-downloads/releases)。无需安装技能、Node.js 或 Python，也无需 AI 账号。校验文件并安装后，选择 **Open project**。
 
 ## 界面指南
 

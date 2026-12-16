@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
 <h1 align="center">ADR Toolkit</h1>
 <p align="center"><strong>결정의 이유를 Markdown에 남기고, 관련 문서와 근거를 한눈에 찾아보세요.</strong></p>
@@ -35,34 +35,7 @@ Accepted ADR의 `constraints:` 규칙과 diff를 비교해 구조적 충돌을 �
 
 ## Electron 설치
 
-[v1.1.2 릴리스](https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2)에는 스킬과 Python 패키지만 있습니다.
-현재 macOS와 Windows에서는 아래 방법으로 소스에서 실행할 수 있습니다.
-Git과 Node.js 22를 준비하고 터미널 또는 PowerShell에서 실행하세요. Electron은 npm이 설치합니다.
-
-```sh
-git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
-cd ADR-toolkit
-```
-
-이미 저장소를 받았다면 복제 단계는 건너뛰세요.
-`apps/observatory/packaging/pdf-requirements.txt`가 있는 버전은 먼저
-[운영체제별 Python 설정](../decision-observatory.md#run-locally)을 마치세요.
-그다음 저장소 최상위 폴더에서 실행합니다.
-
-```sh
-cd apps/observatory
-npm ci
-npm run build
-npm start
-```
-
-다음 실행부터는 `apps/observatory`에서 `npm start`만 입력하면 됩니다. 새 터미널에서는 PDF 환경을 사용한다면 저장소 루트에서 `ADR_TOOLKIT_PYTHON` 설정 줄을 먼저 다시 실행하세요.
-이전 화면에 **Open directory**가 보이면 프로젝트 안의 `docs/decisions` 폴더를 직접 선택하세요.
-
-**별도 빌드를 받은 경우**에는 [파일 검증 방법](../decision-observatory.md#install-a-desktop-build)을 확인하세요.
-macOS는 Apple Silicon용 arm64 또는 Intel용 x64 DMG를 열어 앱을 응용 프로그램으로 옮기세요.
-Windows x64는 설치용 EXE를 실행하거나 휴대용 ZIP 전체를 풀고 `ADR Observatory.exe`를 실행하세요.
-서명되지 않은 빌드가 차단되면 보안 설정을 유지하고 소스 실행 방법을 사용하세요.
+[macOS·Windows용 ADR Observatory 다운로드](https://github.com/SHcommit/adr-observatory-downloads/releases)에서 운영체제에 맞는 파일을 받으세요. 스킬, AI 계정, Node.js, Python 없이 사용할 수 있습니다. [파일 검증 및 설치 안내](../decision-observatory.md#install-a-desktop-build)를 확인하고 앱에서 **프로젝트 열기**를 선택하세요.
 
 ## 화면 안내
 

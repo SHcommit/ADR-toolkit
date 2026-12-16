@@ -100,3 +100,20 @@ def test_labeler_write_permissions_are_scoped_per_job() -> None:
     assert workflow["jobs"]["triage-issue"]["permissions"] == {
         "issues": "write"
     }
+
+
+def test_external_labels_only_use_github_metadata():
+    path = ".github/workflows/labeler.yml"
+    workflow = load_yaml(path)
+    triggers = workflow.get("on", workflow.get(True))
+    assert "pull_request_target" not in triggers
+    assert triggers["workflow_run"] == {"workflows": ["test"], "types": ["completed"]}
+    external = workflow["jobs"]["label-readonly-pr"]
+    assert external["permissions"] == {"contents": "read", "pull-requests": "write"}
+    assert "workflow_run.event == 'pull_request'" in external["if"]
+    resolve, label = external["steps"]
+    assert resolve["uses"].startswith("actions/github-script@")
+    assert label["uses"].startswith("actions/labeler@")
+    assert label["with"]["pr-number"] == "${{ steps.resolve.outputs.number }}"
+    assert "pr.head.sha === run.head_sha" in resolve["with"]["script"]
+    assert "matches.length === 1" in resolve["with"]["script"]

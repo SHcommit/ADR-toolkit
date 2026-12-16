@@ -6,10 +6,20 @@ This directory contains harness-specific adapters and integration documentation 
 
 ## Supported Harnesses
 
+<img src="../skills/adr-toolkit/assets/bookmark.png" width="72" alt="ADR Toolkit bookmark" />
+
+Keep the entire `skills/adr-toolkit/` directory when installing manually.
+The skill includes `agents/openai.yaml` and its local PNG. The Codex plugin
+also supplies a marketplace logo and a composer icon. Claude's directory
+reads the plugin's `icon` field. Antigravity uses its bundled `logo`.
+Gemini CLI, Cline and generic clients may show text only.
+Listing a plugin in a public directory requires separate publication.
+
+
 | Harness Adapter | Directory | Type | Key Files |
 | :--- | :--- | :--- | :--- |
-| **Claude Code** | `adapters/claude/` | Manifest-based | `.claude-plugin/plugin.json`, `marketplace.json` |
-| **Codex CLI** | `adapters/codex/` | Manifest-based | `adapters/codex/marketplace.json` |
+| **Claude Code** | `.claude-plugin/` | Manifest-based | `.claude-plugin/plugin.json`, `marketplace.json` |
+| **Codex CLI** | `adapters/codex/` | Manifest-based | `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json` |
 | **Gemini CLI** | `adapters/gemini-cli/` | Manifest-based | `adapters/gemini-cli/gemini-extension.json` |
 | **Antigravity CLI** | `adapters/antigravity/` | Manifest-based | `adapters/antigravity/plugin.json` |
 | **Cline CLI / ClinePass** | `adapters/cline/` | Documentation (SKILL.md standard) | `adapters/cline/README.md` |
