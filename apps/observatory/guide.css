@@ -1,0 +1,32 @@
+#app aside{padding-top:0;--mast:70px}
+#app .brand{position:sticky;top:0;z-index:24;height:var(--mast);background:#101116;justify-content:flex-start;border-bottom:1px solid #292b34;margin-bottom:14px}
+.brand img{width:42px;height:48px;object-fit:contain}
+.brand div{min-width:0;flex:1}
+.brand small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b9bdcd;font-size:13px}
+#app .brand #help{width:30px;height:30px;min-height:30px;position:relative;isolation:isolate;flex:none;border-radius:50%;padding:0;font-size:13px;line-height:1;color:#d8dbec;border:0;background:transparent}
+#app .brand #help::before{content:"";position:absolute;inset:3px;z-index:-1;border:1px solid #393d48;border-radius:50%;transition:background-color .16s ease}
+#app .brand #help:hover::before{background:#292c36}
+#app aside #list-pages{top:var(--mast);z-index:3}
+#app aside #list{height:auto;max-height:none;overflow:visible;scroll-margin-top:calc(var(--mast) + 44px)}
+#app aside #list>button{scroll-margin-top:calc(var(--mast) + 48px)}
+#guide{box-sizing:border-box;width:min(440px,94vw);padding:24px;border:1px solid #383a46;background:#171820;color:#f3f4fa;border-radius:18px;box-shadow:0 22px 80px #0006}
+#guide::backdrop{background:#05060aa6;backdrop-filter:blur(5px)}
+.guide-head,.guide-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.guide-head{align-items:flex-start}
+.guide-head img{width:96px;filter:drop-shadow(0 8px 9px #08081766)}
+#guide h2{font-size:22px;margin:16px 0 8px;letter-spacing:-.025em}
+#guide p{font-size:16px;line-height:1.65;color:#c6c9d7;margin:0 0 24px;word-break:keep-all;overflow-wrap:anywhere}
+#guide button{color:#d9dbe6;background:transparent;border:1px solid transparent;padding:8px 12px}
+#guide button:enabled:hover{background:#292c36}
+#guide #guide-next{background:#d3d9ff;color:#171932;font-weight:600}
+#guide #guide-next:hover{background:#e5e8ff}
+.guide-actions{border-top:1px solid #343642;padding-top:16px;font-size:13px;color:#b8bccd}
+@media(prefers-reduced-motion:no-preference){
+ #guide[open]{animation:arrive .24s ease-out}
+ #guide[open] img{animation:greet .65s ease-out}
+ @keyframes greet{0%{transform:translateY(6px) rotate(-8deg)}60%{transform:rotate(4deg)}100%{transform:none}}
+}
+
+#app aside #list-pages:not([hidden]) + #list{min-height:calc(100vh - var(--mast) - 58px)}
+@media(max-width:640px){#app aside #list-pages:not([hidden]) + #list{min-height:calc(42vh - var(--mast) - 58px)}}
+#guide #guide-restart{margin-top:8px;color:#bac6fb;text-decoration:underline;text-underline-offset:4px}

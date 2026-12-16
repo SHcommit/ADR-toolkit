@@ -1,16 +1,11 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](../../README.md) &nbsp;&nbsp;
-[한국어](README.ko.md) &nbsp;&nbsp;
-[日本語](README.ja.md) &nbsp;&nbsp;
-[简体中文](README.zh.md) &nbsp;&nbsp;
-[Français](README.fr.md) &nbsp;&nbsp;
-[Español](README.es.md) &nbsp;&nbsp;
-[Deutsch](README.de.md)
-
+  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>결정의 이유를 Markdown에 남기고, 관련 문서와 근거를 한눈에 찾아보세요.</strong></p>
+<p align="center"><a href="#사용법">사용법</a> &nbsp; · &nbsp; <a href="#electron-설치">Electron 설치</a> &nbsp; · &nbsp; <a href="#화면-안내">화면 안내</a> &nbsp; · &nbsp; <a href="#설치">스킬 설치</a></p>
+
+<p align="center"><a href="../../README.md">English</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="README.fr.md">Français</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a> &nbsp; · &nbsp; <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
   <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
@@ -23,6 +18,69 @@
 ADR Toolkit은 agent-native Architecture Decision Record 도구입니다. 저장소와
 기존 결정을 먼저 살펴본 뒤 질문하고, 승인된 MADR 형식으로 새 결정을 기록하며,
 Accepted ADR의 `constraints:` 규칙과 diff를 비교해 구조적 충돌을 확인합니다.
+
+## 사용법
+
+**먼저 읽어보기** — 아래 설치 방법으로 앱을 실행한 다음 이 저장소의
+[docs/decisions](../decisions/) 폴더를 열고 `ADR-0001`을 검색하세요.
+[첫 번째 결정](../decisions/0001-record-architecture-decisions.md)에서 이 프로젝트가 설계 결정을 기록하기로 한 이유를 확인할 수 있습니다.
+문서를 읽는 데 AI 계정이나 스킬은 필요하지 않습니다.
+
+**내 프로젝트에 기록하기** — [스킬 설치](#설치) 후 프로젝트를 연 에이전트에 다음과 같이 요청하세요.
+
+1. “adr-toolkit으로 기존 ADR 저장 위치를 확인해 줘. 초기화가 필요하면 생성할 파일을 먼저 보여 줘.”
+2. “결제 재시도에 지수 백오프를 선택한 이유를 코드에서 확인하고, 대안과 단점, 관련 ADR을 포함한 초안을 보여 줘.”
+3. “주제는 retries, 담당 모듈은 payments로 분류해 줘.” 초안과 연결 근거를 확인한 뒤 저장을 승인하고 Git에서 변경 내용을 검토하세요.
+4. “이번 변경이 채택된 ADR 규칙과 충돌하는지 확인하고 근거를 보여 줘.”
+
+## Electron 설치
+
+[v1.1.2 릴리스](https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2)에는 스킬과 Python 패키지만 있습니다.
+현재 macOS와 Windows에서는 아래 방법으로 소스에서 실행할 수 있습니다.
+Git과 Node.js 22를 준비하고 터미널 또는 PowerShell에서 실행하세요. Electron은 npm이 설치합니다.
+
+```sh
+git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
+cd ADR-toolkit
+```
+
+이미 저장소를 받았다면 복제 단계는 건너뛰세요. 공개 `develop`은 이전 화면일 수 있습니다.
+`apps/observatory/packaging/pdf-requirements.txt`가 있는 버전은 먼저
+[운영체제별 Python 설정](../decision-observatory.md#run-locally)을 마치세요.
+그다음 저장소 최상위 폴더에서 실행합니다.
+
+```sh
+cd apps/observatory
+npm ci
+npm run build
+npm start
+```
+
+다음 실행부터는 `apps/observatory`에서 `npm start`만 입력하면 됩니다. 새 터미널에서는 PDF 환경을 사용한다면 저장소 루트에서 `ADR_TOOLKIT_PYTHON` 설정 줄을 먼저 다시 실행하세요.
+이전 화면에 **Open directory**가 보이면 프로젝트 안의 `docs/decisions` 폴더를 직접 선택하세요.
+
+**별도 빌드를 받은 경우**에는 [파일 검증 방법](../decision-observatory.md#install-a-desktop-build)을 확인하세요.
+macOS는 Apple Silicon용 arm64 또는 Intel용 x64 DMG를 열어 앱을 응용 프로그램으로 옮기세요.
+Windows x64는 설치용 EXE를 실행하거나 휴대용 ZIP 전체를 풀고 `ADR Observatory.exe`를 실행하세요.
+서명되지 않은 빌드가 차단되면 보안 설정을 유지하고 소스 실행 방법을 사용하세요.
+
+## 화면 안내
+
+이 작업본에서는 **Settings → Language → 한국어**로 전환할 수 있습니다.
+첫 실행 안내를 건너뛰어도 책갈피 옆 **?**에서 다시 볼 수 있습니다.
+
+| 화면 | 사용하는 방법 |
+| --- | --- |
+| 왼쪽 메뉴 | 프로젝트 열기는 ADR 경로를 자동으로 찾습니다. 폴더 직접 열기는 지정한 폴더를 색인합니다. Markdown·PDF 단일 파일 열기는 미리보기만 제공합니다. |
+| 홈 | 전체 문서, 채택, 검토 후보, 과거 결정 카드를 눌러 해당 목록을 봅니다. 365일이 지난 채택 문서는 재검토 대상으로만 표시합니다. |
+| 활동 | 기본 12개월에서 30일·요일별로 바꿀 수 있습니다. 결정일은 문서에 적힌 날짜, Git 변경은 로컬 커밋 기준입니다. 막대를 누르면 해당 문서가 나옵니다. |
+| 의사결정 지도 | 주제는 `tags`, 모듈은 `module` 또는 폴더, 연결은 명시된 참조를 사용합니다. 그룹 이름을 눌러 들어가고 상단 경로나 Esc로 돌아옵니다. |
+| 검색 | 상태와 폴더로 결과를 좁히고 ID나 문구를 검색하면 Markdown 단락이나 PDF 페이지로 이동합니다. 이미지뿐인 PDF의 본문은 검색할 수 없습니다. |
+| 문서 | 목차와 관련 문서를 탐색합니다. Markdown은 편집과 이동이 가능하며 PDF는 읽기 전용입니다. 홈을 누르면 대시보드로 돌아갑니다. |
+| 로컬 진단 | 지도 아래에서 색인 시간, 검색 지연, 대기열, 작업 실패를 확인합니다. 검색 지연은 첫 검색 후 표시됩니다. |
+
+문서 본문은 로컬 검색 색인에 저장됩니다. 저장과 이동은 원본 파일을 변경합니다.
+브랜치를 바꾼 뒤 새로고침하세요. 파일 변경이 끝나고 색인만 실패했다면 **색인 다시 시도**로 복구하세요.
 
 ## 하는 일
 
@@ -54,6 +112,16 @@ python skills/adr-toolkit/scripts/adr.py create --interactive --dir docs/decisio
 ```
 
 ## 언어와 저장소 설정
+
+저장 경로는 `--dir`, `ADR_DIR`, `.adr-toolkit.json`의 `adr_dir` 순으로 적용합니다.
+지정하지 않으면 `docs/decisions`부터 기존 폴더를 찾습니다.
+`init --dir architecture/records`는 새 설정 파일에 경로를 기록하며 기존 설정은 보존합니다.
+
+`search --module payments --keyword retry`는 두 조건을 모두 만족하는 문서를 찾습니다.
+`related --module payments --keyword retry`는 하나라도 일치하는 후보를 보여줍니다.
+후보를 읽고 실제 관련된 ID만 연결하세요. `create --input draft.json --dry-run`으로
+저장 경로와 메타데이터를 확인할 수 있습니다. 미리보기와 저장 모두 잘못된 ID, 누락,
+중복, 모호한 대상과 자기 참조를 차단합니다.
 
 도구가 결정적으로 생성하는 텍스트는 여덟 locale을 지원합니다:
 `en`, `ko`, `ja`, `zh`, `fr`, `es`, `de`, `pt-BR`.

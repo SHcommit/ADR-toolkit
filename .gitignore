@@ -44,3 +44,6 @@ docs/superpowers/plans/
 # Optional desktop companion
 apps/observatory/node_modules/
 apps/observatory/dist/
+apps/observatory/installers/
+
+.venv-observatory/

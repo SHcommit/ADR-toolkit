@@ -26,6 +26,7 @@ class ErrorResult(BaseResult):
 
 
 class CreateResult(BaseResult, total=False):
+    frontmatter: Dict[str, Any]
     dry_run: bool
     created: str
     would_create: str

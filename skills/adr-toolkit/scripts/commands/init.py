@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.core.config import (
     CONFIG_FILENAME,
     CONFIG_SCHEMA_VERSION,
+    DEFAULT_ADR_DIR,
     ConfigError,
     resolve_locale,
 )
@@ -61,10 +62,16 @@ def run(args) -> dict:
         render_template(locale, full=False), encoding="utf-8"
     )
     if not config_exists:
+        config = {"schema_version": CONFIG_SCHEMA_VERSION, "locale": locale}
+        resolved = adr_dir.resolve()
+        if resolved.is_relative_to(root.resolve()):
+            relative = resolved.relative_to(root.resolve()).as_posix()
+            if relative != DEFAULT_ADR_DIR:
+                config["adr_dir"] = relative
         config_path.parent.mkdir(parents=True, exist_ok=True)
         config_path.write_text(
             json.dumps(
-                {"schema_version": CONFIG_SCHEMA_VERSION, "locale": locale},
+                config,
                 indent=2,
                 ensure_ascii=False,
             )

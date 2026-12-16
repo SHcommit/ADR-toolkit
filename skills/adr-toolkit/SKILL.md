@@ -39,12 +39,24 @@ the repository default matches the request; pass `--locale` only for an
 explicit per-operation override. For example:
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py index --dir docs/decisions --locale fr --json
+python skills/adr-toolkit/scripts/adr.py index --locale fr --json
 ```
 
 INIT and CREATE localize deterministic prompts and MADR structure. INDEX
 localizes its generated headings. IDs, status values, JSON keys, error codes,
 and filenames remain English/ASCII machine contracts.
+
+## Directory and preview
+
+Run commands from the repository root. Use the directory reported by preflight.
+By default ADR_DIR overrides adr_dir in .adr-toolkit.json, then conventional
+folders are detected. If the user chooses a different directory, pass the same
+explicit --dir to every operation. Never silently switch locations.
+Before writing a decision, run create with --dry-run on the draft. Show the
+resolved path, ID, date, tags, module and related IDs. Resolve missing, ambiguous,
+duplicate and self references with the author before the actual create.
+Use search --module NAME for exact ownership and related --module NAME for
+broader discovery. Shared ownership alone is not evidence for an explicit link.
 
 ## INIT (scaffolding only)
 
@@ -57,10 +69,10 @@ time later) to recover past decisions.
    already exists; do not scaffold a second one.
 2. **CONFIRM** — show the user the exact directory that will be created,
    before writing anything.
-3. **MUTATE** — run `python skills/adr-toolkit/scripts/adr.py init --locale <code> --dir docs/decisions --json`
+3. **MUTATE** — run `python skills/adr-toolkit/scripts/adr.py init --locale <code> --json`
    to create `.adr-toolkit.json`, the directory, template, and ADR-0001.
-4. **VALIDATE** — run `python skills/adr-toolkit/scripts/adr.py validate --dir docs/decisions --json`
-   and `python skills/adr-toolkit/scripts/adr.py index --dir docs/decisions --json`.
+4. **VALIDATE** — run `python skills/adr-toolkit/scripts/adr.py validate --json`
+   and `python skills/adr-toolkit/scripts/adr.py index --json`.
 5. **REPORT** — tell the user INIT is done and that they can run DISCOVER
    next if they want to recover past decisions from the repository's
    history.
@@ -115,7 +127,7 @@ entirely, or re-run later to mine more of the history incrementally.
    (`title`, `status`, `body` — body includes the three-part structure
    above — plus any of `date`/`decision_makers`/`related`/
    `affected_paths`/`tags`/`retrospective`) and run
-   `python skills/adr-toolkit/scripts/adr.py create --input <draft.json> --dir docs/decisions --json`.
+   `python skills/adr-toolkit/scripts/adr.py create --input <draft.json> --json`.
 8. **VALIDATE** — same as INIT step 4. If validate reports errors, fix the
    draft and re-run `create` — never hand-edit the generated file to patch
    a validation error.
@@ -139,6 +151,11 @@ during CLASSIFY, in INIT/DISCOVER and RECORD:
 
 ## RECORD
 
+Apply `references/decision-review.md` for audience-aware explanations,
+nontechnical consequences, balanced alternatives and evidence-backed review.
+It supplements the stages below without adding questions already answered by
+the repository or changing the three-question cap.
+
 Use RECORD for both a forward-looking decision question and a retrospective
 request to find decisions in a branch or diff. The trigger changes; the
 workflow does not.
@@ -151,7 +168,7 @@ workflow does not.
    retrospective request, inspect the requested branch/diff range. Before
    drafting, run `related` with only evidence-backed optional filters, for
    example:
-   `python skills/adr-toolkit/scripts/adr.py related --paths src/events deploy/kafka --tags kafka messaging --keyword broker --dir docs/decisions --json`.
+   `python skills/adr-toolkit/scripts/adr.py related --paths src/events deploy/kafka --tags kafka messaging --keyword broker --json`.
    Values after `--paths` and `--tags` are space-separated, not comma-joined.
    Omit `--paths`, `--tags`, or `--keyword` when that evidence is unknown;
    never invent a path, tag, or keyword. Use the results to find ADRs that
@@ -183,6 +200,26 @@ workflow does not.
    preserve the separate Confirmed Evidence, Inferred Rationale, and Unknown
    subsections defined in DISCOVER. Use `related` results to identify a
    possible replacement, but do not assume supersession.
+   For the Decision map, inspect nearby ADRs for established tags and module
+   names. Propose 1–3 reusable subject tags (what the decision concerns) and
+   one optional primary module (which component owns it). For example, use
+   tags ["idempotency", "retries"] and module "payments". Show both choices
+   at CONFIRM. Ask only when ownership or naming is unclear. Respect a preference
+   for topics only, module only or both. Use tags: [] if no topics are selected.
+   For cross-cutting work without a clear owner, omit module and explain the
+   folder fallback. Do not invent a dependency or move files to change groups.
+   Save the approved JSON fields `tags` and `module` with create. Verify the
+   generated frontmatter and report the Topics and Modules entries.
+   For the Observatory timeline, preserve the supported decision date (YYYY-MM-DD).
+   For new decisions the CLI defaults to today. Never substitute a file modification
+   or Git commit date for an unknown historical decision date.
+   Compare candidates by affected boundary, constraints and consequences.
+   Show each proposed related ID, title and concrete reason during CONFIRM.
+   In the approved create draft, include confirmed existing unique ADR IDs in
+   `related` (e.g. ["ADR-0003"]). Exclude self-links and guesses based only on
+   keyword overlap. A single outgoing link is visible from both ends. Do not
+   rewrite older records just to add backlinks. After validation report the
+   date, resolved neighbors and missing targets separately from Git activity.
    If the decision is mechanically checkable (a forbidden import, a required
    companion file, a boundary that must not be crossed), add an
    `Implementation Constraints` section with a `constraints:` block so CHECK
@@ -195,14 +232,14 @@ workflow does not.
    Get explicit approval of the draft. If it may replace an Accepted ADR,
    separately confirm that supersession is intended.
 7. **MUTATE** — write the approved draft JSON and run
-   `python skills/adr-toolkit/scripts/adr.py create --input <draft.json> --slug <approved-slug> --dir docs/decisions --json`.
+   `python skills/adr-toolkit/scripts/adr.py create --input <draft.json> --slug <approved-slug> --json`.
    Only after explicit supersession intent and approval, follow the
    supersede preview and mutation sequence in Lifecycle operations; never
    hand-edit lifecycle fields or links.
 8. **VALIDATE** — run
-   `python skills/adr-toolkit/scripts/adr.py validate --dir docs/decisions --json`
+   `python skills/adr-toolkit/scripts/adr.py validate --json`
    and
-   `python skills/adr-toolkit/scripts/adr.py index --dir docs/decisions --json`.
+   `python skills/adr-toolkit/scripts/adr.py index --json`.
 9. **REPORT** — report facts found, judgment and significance result,
    questions asked, files created or updated, validation result, and remaining
    uncertainty.
@@ -219,9 +256,9 @@ pair, and ask for confirmation. Only then run the same command without
 
 | User intent | Preview | After confirmation |
 |---|---|---|
-| Accept an ADR | `python skills/adr-toolkit/scripts/adr.py status <N> --to accepted --dir docs/decisions --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py status <N> --to accepted --dir docs/decisions --json` |
-| Deprecate an ADR without a replacement | `python skills/adr-toolkit/scripts/adr.py deprecate <N> --dir docs/decisions --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py deprecate <N> --dir docs/decisions --json` |
-| Supersede an ADR with another | `python skills/adr-toolkit/scripts/adr.py supersede <old-number> --by <new-number> --dir docs/decisions --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py supersede <old-number> --by <new-number> --dir docs/decisions --json` |
+| Accept an ADR | `python skills/adr-toolkit/scripts/adr.py status <N> --to accepted --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py status <N> --to accepted --json` |
+| Deprecate an ADR without a replacement | `python skills/adr-toolkit/scripts/adr.py deprecate <N> --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py deprecate <N> --json` |
+| Supersede an ADR with another | `python skills/adr-toolkit/scripts/adr.py supersede <old-number> --by <new-number> --dry-run --json` | `python skills/adr-toolkit/scripts/adr.py supersede <old-number> --by <new-number> --json` |
 
 After a successful mutation, run the same validate and index commands as
 RECORD, using the repository locale unless the user requested an explicit
@@ -240,7 +277,7 @@ since CHECK is read-only and never fixes anything itself.
    `existing_adr_directory` is `null`, stop and tell the user to run INIT
    first.
 2. **GATHER EVIDENCE** — run
-   `python skills/adr-toolkit/scripts/adr.py check --uncommitted --dir docs/decisions --json`
+   `python skills/adr-toolkit/scripts/adr.py check --uncommitted --json`
    (or `--staged`, or `--since <ref>` for a branch/commit range — pick the
    mode that matches what the user asked to check). Read
    `references/conflict-rules.md` if you need to explain a finding or help
@@ -264,7 +301,7 @@ since CHECK is read-only and never fixes anything itself.
    `constraints:`, `affected_paths`, or `status`. If they pick
    `register_exception`, gather `adr_id`, `rule_id`, `owner`, `reason`, a
    narrow `scope` (never the whole rule), and an `expiry`, then run
-   `python skills/adr-toolkit/scripts/adr.py exception --input <file.json> --dir docs/decisions --json`
+   `python skills/adr-toolkit/scripts/adr.py exception --input <file.json> --json`
    — never hand-write a file under `docs/decisions/exceptions/`. A finding
    already carrying an `exception` field has a matching, non-expired record;
    report it, don't re-register it.
@@ -302,7 +339,7 @@ analysis; see `project-roadmap.md` for what that fuller scope would look like.
 `graph` is a read-only navigation export:
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py graph --dir docs/decisions --format both --json
+python skills/adr-toolkit/scripts/adr.py graph --format both --json
 ```
 
 It writes Mermaid (`relationships.mmd`) and SVG (`relationships.svg`) graph
@@ -314,6 +351,18 @@ prefix; for example `--output build/adr-relationships` writes
 `build/adr-relationships.mmd` and `build/adr-relationships.svg`.
 
 ## Visual workspace and writing flexibility
+
+For project monitoring, locate the decision directory before scanning. Report
+scope, declared status, dated review candidates and explicit link counts separately.
+Never infer authority or obsolescence from term overlap, age or popularity.
+Use the monitoring checklist in `references/workspace-review.md`.
+
+For existing-document lookup, comparison, review and workspace organization,
+follow `references/workspace-review.md`. Inspect the team's conventions first;
+do not ask a format question whose answer is already evident in the repository.
+For narrative review or source-grounded answers, also follow
+`references/decision-review.md`; do not confuse prose review with CHECK's
+deterministic structural classifications.
 
 For directory exploration, freeform document reading and explicit relationship
 visualization, see `docs/decision-observatory.md` in the source repository and

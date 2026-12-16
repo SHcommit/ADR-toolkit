@@ -11,6 +11,8 @@ CONFIG_FILENAME = ".adr-toolkit.json"
 CONFIG_SCHEMA_VERSION = 1
 ALLOWED_KEYS = {"schema_version", "locale", "adr_dir"}
 DEFAULT_ADR_DIR = "docs/decisions"
+CANDIDATES = (DEFAULT_ADR_DIR, "docs/adr", "docs/adrs", "docs/architecture/decisions",
+              "docs/architecture/adr", "decisions", "adr", "adrs")
 
 
 class ConfigError(AdrToolkitError):
@@ -41,7 +43,7 @@ def load_repository_config(root: Path) -> dict:
         adr_dir = data["adr_dir"]
         if not isinstance(adr_dir, str) or not adr_dir.strip():
             raise ConfigError("adr_dir must be a non-empty string")
-        if adr_dir.startswith("/") or ".." in Path(adr_dir).parts:
+        if ":" in adr_dir or adr_dir.startswith(("/", "\\")) or ".." in adr_dir.replace("\\", "/").split("/"):
             raise ConfigError("adr_dir must be a valid relative path without path escape")
     return data
 
@@ -55,22 +57,25 @@ def resolve_adr_dir(*, cli_dir: Optional[str], root: Path) -> Path:
     3. adr_dir in .adr-toolkit.json
     4. Default 'docs/decisions'
     """
-    env_dir = os.getenv("ADR_DIR", "").strip()
-    config = load_repository_config(Path(root))
-    config_dir = config.get("adr_dir")
-
     if cli_dir and cli_dir != DEFAULT_ADR_DIR:
-        selected = cli_dir
-    elif env_dir:
-        selected = env_dir
-    elif config_dir:
-        selected = config_dir
-    elif cli_dir:
-        selected = cli_dir
+        return Path(root) / cli_dir
+    value = os.getenv("ADR_DIR", "").strip() or load_repository_config(root).get("adr_dir")
+    if value:
+        value = value.replace("\\", "/")
+        if value.startswith("/") or ":" in value or ".." in value.split("/"):
+            raise ConfigError("ADR directory must be relative to the repository")
+        candidates = (value,)
     else:
-        selected = DEFAULT_ADR_DIR
-
-    return Path(root) / selected
+        candidates = CANDIDATES
+    for name in candidates:
+        path = Path(root)
+        for part in Path(name).parts:
+            path /= part
+            if path.is_symlink():
+                raise ConfigError("Refusing a linked ADR directory")
+        if value or path.is_dir():
+            return path
+    return Path(root) / DEFAULT_ADR_DIR
 
 
 def resolve_locale(

@@ -3,7 +3,7 @@ import shutil
 import sys
 from pathlib import Path
 
-CANDIDATE_ADR_DIRS = ("docs/decisions", "docs/adr", "adr", "decisions")
+from scripts.core.config import resolve_adr_dir
 
 
 def run(args) -> dict:
@@ -15,11 +15,8 @@ def run(args) -> dict:
     git_path = shutil.which("git")
 
     root = Path(getattr(args, "root", ".")).resolve()
-    existing_dir = None
-    for candidate in CANDIDATE_ADR_DIRS:
-        if (root / candidate).is_dir():
-            existing_dir = candidate
-            break
+    directory = resolve_adr_dir(cli_dir=None, root=root)
+    existing_dir = directory.relative_to(root).as_posix() if directory.is_dir() else None
 
     warnings = []
     if git_path is None:

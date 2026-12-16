@@ -12,7 +12,8 @@ from scripts.core.config import ConfigError, resolve_locale
 from scripts.core.locale import DEFAULT_LOCALE
 from scripts.core.rendering import interactive_prompts, render_minimal
 from scripts.core.repository_paths import resolve_from_root_or_error
-from scripts.core.schema import validate_frontmatter
+from scripts.core.schema import ID_RE, validate_frontmatter
+from scripts.core.adr_directory import iter_adr_files
 
 REQUIRED_DRAFT_FIELDS = {"title", "status", "body"}
 
@@ -28,8 +29,41 @@ def _build_frontmatter(draft: dict, next_num: int, locale: str) -> dict:
         "related": draft.get("related", []),
         "affected_paths": draft.get("affected_paths", []),
         "tags": draft.get("tags", []),
+        **({"module": draft["module"]} if "module" in draft else {}),
         "retrospective": draft.get("retrospective", False),
     }
+
+
+def _creation_errors(directory, data):
+    errors = validate_frontmatter(data)
+    if errors or not data["related"]:
+        return errors
+    ids = {}
+    for path, parsed in iter_adr_files(directory):
+        if parsed is None or path.is_symlink():
+            continue
+        try:
+            fields, _ = fm.parse(path.read_text(encoding="utf-8"))
+        except (fm.FrontmatterError, UnicodeError):
+            continue
+        identity = fields.get("id")
+        if isinstance(identity, str):
+            ids.setdefault(identity, []).append(parsed[0])
+    seen = set()
+    for target in data["related"]:
+        if not isinstance(target, str) or not ID_RE.fullmatch(target):
+            errors.append(f"Invalid related ID: {target!r}")
+            continue
+        if target == data["id"]:
+            errors.append(f"Self reference: {target}")
+        elif target in seen:
+            errors.append(f"Repeated relationship: {target}")
+        elif target not in ids:
+            errors.append(f"Missing target: {target}")
+        elif ids[target] != [int(target[4:])]:
+            errors.append(f"Ambiguous or mismatched target: {target}")
+        seen.add(target)
+    return errors
 
 
 def _prompt(input_fn, question: str) -> str:
@@ -135,6 +169,15 @@ def run(args) -> dict:
             "errors": [{"code": "MISSING_DRAFT_FIELD", "fields": sorted(missing)}],
         }
 
+    module = getattr(args, "module", None)
+    if module is not None:
+        if "module" in draft and draft["module"] != module:
+            return {"ok": False, "operation": "create", "errors": [{"code": "CONFLICTING_MODULE_INPUT"}]}
+        draft["module"] = module
+    tags = draft.get("tags", [])
+    if isinstance(tags, list) and all(isinstance(tag, str) for tag in tags):
+        draft["tags"] = list(dict.fromkeys(tags + (getattr(args, "topic", None) or [])))
+
     cli_slug = getattr(args, "slug", None)
     draft_slug = draft.get("slug")
     if cli_slug is not None and draft_slug is not None and cli_slug != draft_slug:
@@ -169,7 +212,7 @@ def run(args) -> dict:
             }
 
         frontmatter_data = _build_frontmatter(draft, next_num, locale)
-        schema_errors = validate_frontmatter(frontmatter_data)
+        schema_errors = _creation_errors(adr_dir, frontmatter_data)
         if schema_errors:
             return {
                 "ok": False,
@@ -183,6 +226,7 @@ def run(args) -> dict:
             "dry_run": True,
             "would_create": str(target),
             "id": frontmatter_data["id"],
+            "frontmatter": frontmatter_data,
             "warnings": constraints.lint(draft["body"]),
         }
 
@@ -199,7 +243,7 @@ def run(args) -> dict:
             }
 
         frontmatter_data = _build_frontmatter(draft, next_num, locale)
-        schema_errors = validate_frontmatter(frontmatter_data)
+        schema_errors = _creation_errors(adr_dir, frontmatter_data)
         if schema_errors:
             return {
                 "ok": False,
@@ -216,5 +260,6 @@ def run(args) -> dict:
             "dry_run": False,
             "created": str(target),
             "id": frontmatter_data["id"],
+            "frontmatter": frontmatter_data,
             "warnings": constraints.lint(draft["body"]),
         }

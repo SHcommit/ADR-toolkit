@@ -5,6 +5,16 @@ Concrete implementation backlog. Unscheduled product bets belong in
 
 ## Open
 
+- Measure full workspace refresh I/O before introducing metadata-based cache reuse. Test same-size edits, preserved timestamps and stale PDF links on Windows and macOS.
+
+- Evaluate opt-in local OCR for scanned evidence with explicit page and resource limits.
+
+- [ ] Public desktop adoption gate: Apple notarization and Authenticode signing, sample documentation entry point, cache recovery, recent-project/search navigation and observed outside-developer first-use tasks. Scope and evidence: docs/reports/observatory-system/open-source-review.md.
+
+- [ ] report-builder optional React enhancement: this report's --react trial produced a JavaScript syntax error while native engine output passed. Investigate the canonical enhancer's global closing-body replacement with inline-script fixtures; the installed skill cache was not modified. Native report rendering is used for this deliverable.
+
+- [ ] Observatory review follow-up: CLI/desktop metadata parity, validated save and lifecycle actions, move-plan/link repair, retrieval evaluation and packaging. Acceptance criteria: docs/observatory-review.md. Google report reconciled in docs/google-research-reconciliation.md; common-core/search implementation remains pending.
+
 Backlog derived from `docs/adr-toolkit-audit-report.md`, operational experiences, and developer friction analysis.
 
 ### High
@@ -66,6 +76,16 @@ Backlog derived from `docs/adr-toolkit-audit-report.md`, operational experiences
 - [ ] *(다음 governance PR merge 직후)* **required-check context 동기화** — ruleset `22101891`에서 Python 3.9 context를 제거하고 Python 3.10 matrix, `lint`, `dependency-audit`를 required로 추가한 뒤 effective-rules API로 재검증한다.
 
 ## Done
+
+- [x] Bundle desktop Python and SQLite, generate per-platform installers and exercise the packaged bridge before publishing build artifacts.
+
+- [x] Separate completed writes from failed reindexing in Observatory. Inject a scan failure after save and verify retry only rebuilds the cache. Add section-boundary search recovery to the skill and renderer.
+
+- [x] Shared Python workspace scan/metadata validation, SQLite FTS5 section search with exact-ID priority and short-Korean fallback, result section/hash verification, read-only link-impact move preview, and source-immutability evaluation harness. See docs/workspace-search.md for limits.
+
+- [x] Google research reconciled against source; role-aware decision review guidance, unsupported-YAML diagnostics, shared parser-subset fixtures, protected ADR lifecycle fields and default section reading view added.
+
+- [x] Observatory search consistency, ID-map direct-neighbor lookup, bounded text alternative, duplicate post-save scan removal, and cross-platform Node CI configuration.
 
 - [x] **규모 trigger 기반 자동화** — inactive 백로그 관리용 `.github/workflows/stale.yml` 도입 및 자동화 워크플로우 구비 완료 (#23).
 - [x] **harness parity CI 검증 명령 확장** — Codex/Antigravity/Gemini어댑터에 대해 `create`, `search`, `graph`, `check` 명령 검증 추가 (#28).
