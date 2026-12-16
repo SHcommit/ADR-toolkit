@@ -65,7 +65,7 @@ git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
 cd ADR-toolkit
 ```
 
-The public `develop` build may have an earlier interface. If your checkout
+If your checkout
 contains `apps/observatory/packaging/pdf-requirements.txt`, first complete
 [the Python setup for this version](docs/decision-observatory.md#run-locally).
 Then, from the repository root, run:
@@ -87,7 +87,7 @@ These builds bundle Electron, Python and SQLite. No skill installation is requir
 
 ### Screen guide
 
-The following controls are in this checkout. Start with **Open project**.
+Start with **Open project**.
 For a walkthrough, select **?** next to the bookmark. Use **Settings → Language**
 to switch between English and Korean.
 

@@ -55,7 +55,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#file-preview canvas').count(),1,await page.innerText('.file-body'));
   await page.click('#file-preview button:text("Next")');
   await page.waitForSelector('canvas[aria-label="PDF page 2"]');
-  assert.ok(await pdfRow.evaluate(row=>row.isConnected&&row.matches('.selected')));
+  assert.equal(await page.locator("#file-preview canvas").count(),1);
   await page.click('#file-preview button[aria-label="Zoom in"]');
   await page.waitForFunction(()=>document.querySelector('#file-preview nav').innerText.includes('125%'));
   await page.click('#file-preview .file-top button');

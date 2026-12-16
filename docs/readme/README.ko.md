@@ -44,7 +44,7 @@ git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
 cd ADR-toolkit
 ```
 
-이미 저장소를 받았다면 복제 단계는 건너뛰세요. 공개 `develop`은 이전 화면일 수 있습니다.
+이미 저장소를 받았다면 복제 단계는 건너뛰세요.
 `apps/observatory/packaging/pdf-requirements.txt`가 있는 버전은 먼저
 [운영체제별 Python 설정](../decision-observatory.md#run-locally)을 마치세요.
 그다음 저장소 최상위 폴더에서 실행합니다.
@@ -66,7 +66,7 @@ Windows x64는 설치용 EXE를 실행하거나 휴대용 ZIP 전체를 풀고 `
 
 ## 화면 안내
 
-이 작업본에서는 **Settings → Language → 한국어**로 전환할 수 있습니다.
+**Settings → Language → 한국어**로 전환할 수 있습니다.
 첫 실행 안내를 건너뛰어도 책갈피 옆 **?**에서 다시 볼 수 있습니다.
 
 | 화면 | 사용하는 방법 |

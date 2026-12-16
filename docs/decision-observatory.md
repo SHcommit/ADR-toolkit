@@ -251,3 +251,62 @@ complete paginated member list. The sidebar shows 10 results per page.
 Use the arrows or type a page number and press Enter. Search covers the
 whole indexed workspace, subject to filters. Reduced motion disables chart
 entrances and smooth scrolling.
+
+## Dashboard and storage decision
+
+Scope of [issue #57](https://github.com/SHcommit/ADR-toolkit/issues/57):
+one repository, one local user, no service to administer. Start with these tasks
+in priority order.
+
+1. A contributor searches for a decision by ID, phrase or owner, follows its
+   direct references and checks the original Markdown paragraph or PDF page.
+2. A reviewer filters proposals and older accepted decisions, then checks
+   supersession links before recommending a change. Age alone is not evidence
+   that a decision is wrong.
+3. A maintainer compares recorded decision dates with local Git activity and
+   checks index failures before interpreting a quiet period.
+
+A snapshot can count documents by status, tag and module. Git activity measures
+file changes. Neither establishes time to approval. Before reporting review
+latency, capture proposal and acceptance timestamps against a stable decision
+ID and revision. For violation and exception trends, persist dated check results
+and exception start, expiry and resolution events. Keep missing events unknown.
+The current session diagnostics cannot reconstruct those histories.
+
+| Delivery option | Benefit | Cost and adoption trigger |
+| --- | --- | --- |
+| Static SVG or single HTML export | Easy to share offline with reviewers | Regenerate after each change and review embedded content before sharing. Prefer this for read-only snapshots. |
+| Local Electron app | Live navigation, source edits and private local search | Requires platform packaging and local indexing. Use for the first interactive workflow. |
+| Grafana | Shared time series and alerting | Requires an exporter, event retention and access controls. Pilot only when two teams need the same recurring alert and have agreed on its event definitions. |
+| Hosted web dashboard | Cross-repository queries without a local install | Requires repository permissions, a sync service, backups and tenant isolation. Revisit when users repeatedly need simultaneous access to at least two repositories. |
+
+### Source of truth and recovery
+
+Keep Markdown and Git authoritative. They support offline editing, portable
+clones, line-level review and rollback. SQLite accelerates repeated reads but
+duplicates sensitive text and can lag behind edits. Keep each index outside the
+repository. Refresh after checkout. If a write succeeds and indexing fails,
+retry the index without repeating the write. To migrate an index format, build
+a separate cache from the same checkout, compare paths, hashes, links and
+sample queries, then switch caches. Keep the previous cache until verified.
+Back up source documents, including uncommitted work, independently of the cache.
+
+An authoritative SQL store could enforce transactions across concurrent edits
+and preserve event history. It would also require schema migrations, tested
+database restores, a Markdown export for PR review and conflict handling for
+offline writers. Reconsider only after observing concurrent edits that file
+review cannot handle. Trial a read-only import with stable IDs, reconcile
+duplicates and compare round-trip exports before any cutover. Freeze writes
+during cutover and retain the source snapshot for rollback. Avoid dual writes.
+
+### Proposed pilot criteria
+
+These are targets, not measured results. On each supported platform, ask five
+new users to locate a cited passage and identify a replacement decision.
+At least four should finish both tasks unassisted within five minutes. Use
+[the retrieval evaluation](workspace-search.md) on at least 30 labelled
+queries, targeting Recall@5 of 0.90 or higher. Measure end-to-end p95 separately
+over 100 warm searches on a 5,000-document fixture, targeting under one second.
+Record hardware and corpus size. Require zero changed source hashes after a
+read-only rebuild and matching result paths before and after cache replacement.
+Investigate failures before expanding to a shared service.

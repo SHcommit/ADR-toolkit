@@ -22,7 +22,7 @@ test('desktop mutation refresh can be skipped and default returns lazy summaries
     assert.equal(await saveRecord(root,'a.md','# Original','# Updated',{refresh:false}),null);
     assert.equal(await fs.readFile(path.join(root,'a.md'),'utf8'),'# Updated');
     const result=await moveRecord(root,'a.md','module/a.md','# Updated');
-    assert.equal(result.records[0].path,path.join('module','a.md'));
+    assert.equal(result.records[0].path,'module/a.md');
     assert.equal('body' in result.records[0],false);
   } finally {await fs.rm(root,{recursive:true,force:true});}
 });
