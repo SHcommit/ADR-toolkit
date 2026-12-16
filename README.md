@@ -20,6 +20,55 @@ the trade-offs. ADR Toolkit keeps these records in your repository. The **agent
 skill** drafts them with you. **Decision Observatory**, the optional Electron
 app, lets teammates read, search and explore them without an AI account.
 
+> ADR Toolkit moved from [SHcommit/ADR-toolkit](https://github.com/SHcommit/ADR-toolkit) to [adr-toolkit/ADR-toolkit](https://github.com/adr-toolkit/ADR-toolkit). The original link redirects here. [View @SHcommit’s commits](https://github.com/adr-toolkit/ADR-toolkit/commits/master/?author=SHcommit).
+
+## ADR Observatory · Download
+
+**[Mac (Apple Silicon)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-arm64.dmg)** · **[Mac (Intel)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-x64.dmg)** · **[Windows (x64)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-Windows-x64.exe)**
+
+[v1.1.2 · SHA-256](https://github.com/adr-toolkit/adr-observatory-downloads/releases/tag/v1.1.2) · Preview · macOS not notarized, Windows unsigned
+
+On Mac, open the DMG and drag the app to Applications. On Windows, run the EXE. Choose **Open project** to start without installing the skill.
+
+### Explore 5,001 documents
+
+The packaged macOS app shows Northstar, a fictional project with 5,000 Markdown files and one PDF. The cards summarize current status. The bars group decisions by date.
+
+![Explore 5,001 documents](docs/images/demo-home.png)
+
+### Find a decision in the text
+
+Search for `idempotency key`. Three Markdown documents and a PDF match. Open the payment decision to jump to the paragraph explaining how retries avoid duplicate charges.
+
+![Find a decision in the text](docs/images/demo-search.png)
+
+<details>
+<summary>Explore modules</summary>
+
+Open Modules to compare the payments and orders groups. Lines show explicit references across modules.
+
+![Explore modules](docs/images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>Follow the evidence</summary>
+
+Related decisions shows six direct neighbors of ADR-0001, including the checkout report.
+
+![Follow the evidence](docs/images/demo-links.png)
+
+</details>
+
+<details>
+<summary>Read a PDF search result</summary>
+
+Search for `original charge ID` to open page 2 of the report. The example shows three requests and one charge.
+
+![Read a PDF search result](docs/images/demo-pdf.png)
+
+</details>
+
 ## How to use
 
 **Try it with this repository.** [Start the desktop app](#desktop-setup),
@@ -53,7 +102,7 @@ never are. See [`examples/`](examples/) for real-world usage examples ([Basic us
 
 ### Desktop setup
 
-[Download ADR Observatory for macOS or Windows](https://github.com/SHcommit/adr-observatory-downloads/releases). The desktop app is independent of the skill. No AI account, Node.js or Python installation is needed. [Verify and install the package](docs/decision-observatory.md#install-a-desktop-build), then choose **Open project**.
+[Download ADR Observatory for macOS or Windows](https://github.com/adr-toolkit/adr-observatory-downloads/releases). The desktop app is independent of the skill. No AI account, Node.js or Python installation is needed. [Verify and install the package](docs/decision-observatory.md#install-a-desktop-build), then choose **Open project**.
 
 ### Screen guide
 

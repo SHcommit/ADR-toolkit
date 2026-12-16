@@ -20,6 +20,53 @@ agentes. Inspecciona primero el repositorio y las decisiones existentes,
 pregunta solo lo necesario, registra nuevas decisiones como MADR aprobado y
 compara diffs con las reglas `constraints:` de los ADR Accepted.
 
+> ADR Toolkit pasó de [SHcommit/ADR-toolkit](https://github.com/SHcommit/ADR-toolkit) a [adr-toolkit/ADR-toolkit](https://github.com/adr-toolkit/ADR-toolkit). El enlace anterior redirige aquí. [Ver los commits de @SHcommit](https://github.com/adr-toolkit/ADR-toolkit/commits/master/?author=SHcommit)
+
+## ADR Observatory · Descargar
+
+**[Mac (Apple Silicon)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-arm64.dmg)** · **[Mac (Intel)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-macOS-x64.dmg)** · **[Windows (x64)](https://github.com/adr-toolkit/adr-observatory-downloads/releases/download/v1.1.2/ADR-Observatory-1.1.2-Windows-x64.exe)**
+
+[v1.1.2 · SHA-256](https://github.com/adr-toolkit/adr-observatory-downloads/releases/tag/v1.1.2) · Vista previa · macOS sin notarizar, Windows sin firmar
+
+### Explora 5.001 documentos
+
+La aplicación para macOS muestra Northstar, un proyecto ficticio con 5.000 archivos Markdown y un PDF. Las tarjetas indican el estado actual y las barras agrupan las decisiones por mes.
+
+![Explora 5.001 documentos](../images/demo-home.png)
+
+### Busca en el texto
+
+Busca `idempotency key` para encontrar tres documentos Markdown y un PDF. Abre la decisión sobre reintentos de pago para ir al párrafo que explica cómo evitar cobros duplicados.
+
+![Busca en el texto](../images/demo-search.png)
+
+<details>
+<summary>Comparar módulos</summary>
+
+En Modules, compara pagos y pedidos. Las líneas indican referencias explícitas entre módulos.
+
+![Comparar módulos](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>Seguir las referencias</summary>
+
+Related decisions muestra los seis documentos vinculados directamente a ADR-0001, incluido el informe de pruebas.
+
+![Seguir las referencias](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>Abrir un resultado en PDF</summary>
+
+Busca `original charge ID` para abrir la página 2 del informe. Tres solicitudes generaron un solo cobro.
+
+![Abrir un resultado en PDF](../images/demo-pdf.png)
+
+</details>
+
 ## Primeros pasos
 
 Abre [docs/decisions](../decisions/) y busca [ADR-0001](../decisions/0001-record-architecture-decisions.md). Para leer no necesitas una cuenta de IA ni instalar la habilidad.
@@ -28,7 +75,7 @@ Pide al agente que localice la carpeta de ADR y muestre los archivos antes de in
 
 ## Instalar Electron
 
-[Descarga ADR Observatory para macOS o Windows](https://github.com/SHcommit/adr-observatory-downloads/releases). No necesitas la habilidad, una cuenta de IA, Node.js ni Python. Verifica el archivo, instala la aplicación y elige **Open project**.
+[Descarga ADR Observatory para macOS o Windows](https://github.com/adr-toolkit/adr-observatory-downloads/releases). No necesitas la habilidad, una cuenta de IA, Node.js ni Python. Verifica el archivo, instala la aplicación y elige **Open project**.
 
 ## Guía de la interfaz
 
