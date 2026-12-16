@@ -122,6 +122,18 @@ def normalize(text):
     return text.lower() + "\n" + split.replace("_", " ").lower()
 
 
+def _linked(path):
+    if path.is_symlink():
+        return True
+    if os.name != "nt":
+        return False
+    import stat
+    try:
+        return bool(path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    except FileNotFoundError:
+        return False
+
+
 def move_plan(directory, source, destination):
     root = Path(directory).resolve(strict=True)
     def checked(relative):
@@ -132,7 +144,7 @@ def move_plan(directory, source, destination):
         current = root
         for part in candidate.parts:
             current = current / part
-            if current.is_symlink():
+            if _linked(current):
                 raise ValueError("Symbolic links are not allowed")
         target = target.resolve()
         if root not in target.parents:
@@ -169,7 +181,7 @@ def move_plan(directory, source, destination):
                     blockers.append({"path": record["path"], "line": line_number, "reason": "Outgoing relative link requires review"})
             for link in re.findall(r"\[\[([^\]]+)\]\]", line):
                 name = link.split("|", 1)[0].split("#", 1)[0]
-                if name in {source, str(Path(source).with_suffix("")), original.name, original.stem} or file == original:
+                if name in {source, Path(source).with_suffix("").as_posix(), original.name, original.stem} or file == original:
                     blockers.append({"path": record["path"], "line": line_number, "reason": "Wiki link requires manual resolution"})
     if corpus["warnings"]:
         blockers.append({"path": str(source), "reason": "Resolve scan warnings before moving; references may be incomplete"})
@@ -249,7 +261,7 @@ def pdf_record(raw, relative, digest, started):
             raise ValueError("Extracted text exceeds 4M characters")
         pages.append((f"Page {number}", number, number, content))
     body = "\n".join(row[3] for row in pages)
-    folder = str(Path(relative).parent)
+    folder = Path(relative).parent.as_posix()
     title = Path(relative).name
     mentions = {}
     for _, number, _, content in pages:
@@ -267,7 +279,7 @@ def pdf_links(body, relative):
     for angle, bare in re.findall(r"\]\(\s*(?:<([^>]+)>|([^\s)]+))", body):
         path = unquote(re.split(r"[?#]", angle or bare)[0])
         if path.lower().endswith(".pdf") and ":" not in path and not path.startswith("/"):
-            links.add(os.path.normpath(os.path.join(os.path.dirname(relative), path)))
+            links.add(Path(os.path.normpath(os.path.join(os.path.dirname(relative), path))).as_posix())
     return links
 
 
@@ -288,16 +300,16 @@ def scan(directory, index=None, include_body=False, include_pdf=True):
             if visited > 30000 or time.perf_counter() - started > 55:
                 raise ValueError("Workspace directory/time budget exceeded")
             directories[:] = sorted(d for d in directories if not d.startswith(".") and d != "node_modules"
-                                    and not (Path(current) / d).is_symlink())
+                                    and not _linked(Path(current) / d))
             for name in sorted(files):
                 if time.perf_counter() - started > 55:
                     raise ValueError("Workspace time budget exceeded")
                 file = Path(current) / name
                 pdf = include_pdf and name.lower().endswith(".pdf")
                 limit = (64 if pdf else 1) * 1024 * 1024
-                if name.startswith(".") or not (pdf or name.lower().endswith(".md")) or "template" in name.lower() or file.is_symlink():
+                if name.startswith(".") or not (pdf or name.lower().endswith(".md")) or "template" in name.lower() or _linked(file):
                     continue
-                relative = str(file.relative_to(root))
+                relative = file.relative_to(root).as_posix()
                 size = file.stat().st_size
                 if size > limit:
                     warnings.append(f"Too large: {relative}")
@@ -338,7 +350,7 @@ def scan(directory, index=None, include_body=False, include_pdf=True):
                     fields, issues = metadata(body)
                     warnings.extend(f"Metadata requires review: {relative}: {issue}" for issue in issues)
                     heading = re.search(r"^#\s+(.+)", body, re.M)
-                    folder = str(Path(relative).parent)
+                    folder = Path(relative).parent.as_posix()
                     record = {"path": relative, "folder": folder, "metadata": fields, "contentHash": digest}
                     for key, default in (("id", relative), ("title", heading[1] if heading else name),
                                          ("status", "Unspecified"), ("module", folder)):
@@ -349,7 +361,8 @@ def scan(directory, index=None, include_body=False, include_pdf=True):
                 seen.add(relative)
                 if db:
                     if not previous or previous[0] != digest:
-                        _delete_chunks(db, relative)
+                        if previous:
+                            _delete_chunks(db, relative)
                         db.execute("INSERT OR REPLACE INTO documents VALUES(?,?,?)", (relative, digest, json.dumps(record)))
                         for section_number, (title, first, last, content) in enumerate(chunks):
                             if section_number >= 10000 or time.perf_counter() - started > 55:

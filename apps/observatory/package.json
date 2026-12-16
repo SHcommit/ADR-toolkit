@@ -10,8 +10,8 @@
     "test": "node --test workspace.test.cjs view-model.test.cjs metadata.test.cjs core-bridge.test.cjs ipc.test.cjs",
     "test:ui": "node renderer-smoke.cjs",
     "test:native": "node electron-smoke.cjs",
-    "installer": "npm run build && python packaging/build.py",
-    "portable:windows": "npm run build && python packaging/build.py --windows-zip"
+    "installer": "npm run build && install-electron && python packaging/build.py",
+    "portable:windows": "npm run build && install-electron && python packaging/build.py --windows-zip"
   },
   "devDependencies": {
     "@playwright/test": "latest",

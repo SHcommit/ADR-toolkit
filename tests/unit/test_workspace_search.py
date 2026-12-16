@@ -35,7 +35,7 @@ def test_evidence_lines_hash_and_source_immutability(corpus):
     scan = core.scan(root, index)
     hit = core.search(root, index, "결제")["results"][0]
     assert (hit["heading"], hit["line"], hit["matchLine"]) == ("Evidence", 2, 3)
-    assert hit["contentHash"] == hashlib.sha256(text.encode()).hexdigest()
+    assert hit["contentHash"] == hashlib.sha256(before["a.md"]).hexdigest()
     assert "결제" in hit["snippet"]
     assert "body" not in scan["records"][0]
     assert before == {p.name: p.read_bytes() for p in root.iterdir()}
