@@ -69,6 +69,10 @@ conversation resolution, deletion/non-fast-forward 차단을 적용하고, rules
 
 - 완료: `.github/labels.yml`과 live label taxonomy 동기화.
 - 완료: changed path 기반 PR labeler와 new issue `needs-triage` 적용.
+- 내부 PR은 `pull_request`에서 처리한다. 포크와 Dependabot은 기본 브랜치의
+  `workflow_run`에서 test 완료 후 열린 PR의 저장소, 브랜치, SHA를 대조한다.
+  일치 항목이 하나일 때만 라벨을 추가한다. PR 코드와 산출물은 읽거나 실행하지 않는다.
+  기본 브랜치에 배포되기 전에는 이 경로가 활성화되지 않는다.
 - 완료: structured Issue Forms와 Discussions/Q&A 경로.
 - 완료: pip/GitHub Actions Dependabot을 weekly grouped update로 구성하고
   `develop`을 target branch로 고정.

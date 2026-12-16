@@ -17,6 +17,9 @@
       - any-glob-to-any-file:
           - "adapters/**"
           - ".claude-plugin/**"
+          - ".codex-plugin/**"
+          - "skills/adr-toolkit/agents/**"
+          - "skills/adr-toolkit/assets/**"
 
 "area:github":
   - changed-files:

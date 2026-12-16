@@ -18,7 +18,7 @@ def test_manifest_is_valid_json_with_required_fields():
 
 def test_manifest_has_no_extra_undocumented_top_level_keys():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert set(data.keys()) <= {"$schema", "name", "description"}
+    assert set(data.keys()) <= {"version", "name", "description", "interface"}
 
 
 def test_manifest_passes_the_shared_adapter_validator():

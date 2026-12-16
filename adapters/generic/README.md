@@ -1,5 +1,7 @@
 # Generic harness adapter
 
+<img src="../../skills/adr-toolkit/assets/bookmark.png" width="64" alt="ADR Toolkit bookmark" />
+
 If your AI coding harness isn't Claude Code, Codex, Gemini CLI, or
 Antigravity CLI, ADR Toolkit still works — `SKILL.md` only assumes your
 harness can read project instructions and run shell commands, which

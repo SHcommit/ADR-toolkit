@@ -19,6 +19,8 @@ SKILL_MD_PATH = REPO_ROOT / "skills" / "adr-toolkit" / "SKILL.md"
 # a manifest with no such field is never modified to add one.
 MANIFEST_SPECS = [
     (REPO_ROOT / ".claude-plugin" / "plugin.json", ["version"]),
+    (REPO_ROOT / "adapters" / "codex" / ".codex-plugin" / "plugin.json", ["version"]),
+    (REPO_ROOT / ".codex-plugin" / "plugin.json", ["version"]),
     (REPO_ROOT / "adapters" / "gemini-cli" / "gemini-extension.json", ["version"]),
     (REPO_ROOT / "adapters" / "antigravity" / "plugin.json", ["version"]),
 ]
@@ -39,6 +41,7 @@ TOML_VERSION_SPECS = [
 # from it the same way MANIFEST_SPECS entries are synced from VERSION.
 DESCRIPTION_MANIFEST_SPECS = [
     (REPO_ROOT / ".claude-plugin" / "plugin.json", ["description"]),
+    (REPO_ROOT / ".codex-plugin" / "plugin.json", ["description"]),
     (REPO_ROOT / "adapters" / "codex" / ".codex-plugin" / "plugin.json", ["description"]),
     (REPO_ROOT / "adapters" / "gemini-cli" / "gemini-extension.json", ["description"]),
     (REPO_ROOT / "adapters" / "antigravity" / "plugin.json", ["description"]),
@@ -235,7 +238,7 @@ def discover_untracked_manifests() -> list:
     all_specs = MANIFEST_SPECS + DESCRIPTION_MANIFEST_SPECS
     tracked = {p for p, _ in all_specs}
     candidates = []
-    for glob_pat in ("adapters/**/plugin.json", "adapters/**/*.json", ".claude-plugin/*.json"):
+    for glob_pat in ("adapters/**/plugin.json", "adapters/**/*.json", ".claude-plugin/*.json", ".codex-plugin/*.json"):
         for path in REPO_ROOT.glob(glob_pat):
             if path.name in ("plugin.json", "gemini-extension.json", "antigravity-plugin.json") and path.is_file():
                 if path not in tracked:

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
+  <img src="../../skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
 <h1 align="center">ADR Toolkit</h1>
 <p align="center"><strong>Entscheidungen in Markdown festhalten und ihre Gründe und Zusammenhänge wiederfinden.</strong></p>
@@ -28,23 +28,7 @@ Bitten Sie den Agenten, den ADR-Ordner zu finden und vor der Initialisierung die
 
 ## Electron installieren
 
-Version 1.1.2 enthält nur Skill und Python-Paket. Für macOS und Windows benötigen Sie Git und Node.js 22. Führen Sie die Befehle im Terminal oder in PowerShell aus.
-
-```sh
-git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
-cd ADR-toolkit
-```
-
-Richten Sie im Projektstamm [Python für Ihr System](../decision-observatory.md#run-locally) ein. npm installiert Electron.
-
-```sh
-cd apps/observatory
-npm ci
-npm run build
-npm start
-```
-
-Später genügt `npm start` im App-Ordner. Setzen Sie in neuen Terminals zuerst `ADR_TOOLKIT_PYTHON`. [Geprüfte Builds](../decision-observatory.md#install-a-desktop-build) nutzen unter macOS ein DMG für arm64 oder x64, unter Windows x64 eine EXE oder ein vollständig entpacktes ZIP. Bei blockierten Builds nutzen Sie den Quellcode.
+[ADR Observatory für macOS oder Windows herunterladen](https://github.com/SHcommit/adr-observatory-downloads/releases). Die App läuft ohne Skill, KI-Konto, Node.js oder Python. Prüfen Sie die Datei, installieren Sie die App und wählen Sie **Open project**.
 
 ## Oberfläche
 

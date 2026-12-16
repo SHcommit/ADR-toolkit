@@ -8,7 +8,7 @@ are required. For source builds, set `ADR_TOOLKIT_PYTHON` to an executable path 
 
 ## PDF evidence
 
-The source runtime needs pypdf from `apps/observatory/packaging/pdf-requirements.txt`.
+The source runtime needs pypdf from `tests/pdf-requirements.txt`.
 Read-only PDFs use page numbers in place of Markdown line numbers in the local index.
 Unchanged content hashes allow reuse of extracted text. Limits are 64 MiB, 500 pages
 and 4 million extracted characters per PDF. Encrypted or malformed files can be skipped.

@@ -1,5 +1,7 @@
 # Gemini CLI adapter
 
+<img src="../../skills/adr-toolkit/assets/bookmark.png" width="64" alt="ADR Toolkit bookmark" />
+
 Gemini CLI extensions declare themselves via a root `gemini-extension.json`
 (see `geminicli.com/docs/extensions/reference/`), expecting a sibling
 `skills/` directory holding `SKILL.md` files. **Manually verified against

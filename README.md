@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
+  <img src="skills/adr-toolkit/assets/bookmark.png" width="112" height="112" alt="" />
 </p>
 <h1 align="center">ADR Toolkit</h1>
 <p align="center"><strong>Record why a decision was made. Follow the evidence when the code changes.</strong></p>
@@ -53,37 +53,7 @@ never are. See [`examples/`](examples/) for real-world usage examples ([Basic us
 
 ### Desktop setup
 
-**Desktop beta.** The [v1.1.2 release](https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2)
-contains the skill and Python packages only. You can run the Electron app from
-source on **macOS or Windows**. Node.js 22 with npm installs Electron locally.
-
-For a fresh copy, install Git and run these commands in Terminal or PowerShell.
-If you already have this checkout, start at the repository root and skip the clone.
-
-```sh
-git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
-cd ADR-toolkit
-```
-
-If your checkout
-contains `apps/observatory/packaging/pdf-requirements.txt`, first complete
-[the Python setup for this version](docs/decision-observatory.md#run-locally).
-Then, from the repository root, run:
-
-```sh
-cd apps/observatory
-npm ci
-npm run build
-npm start
-```
-
-On subsequent launches, run `npm start` from the same directory. In a fresh shell, set `ADR_TOOLKIT_PYTHON` again if using the PDF environment. Rebuild
-after updating the source. In older builds choose **Open directory** and
-select `docs/decisions` directly.
-
-**Already have a trusted desktop build?** Follow the [macOS DMG and Windows
-installer or portable ZIP instructions](docs/decision-observatory.md#install-a-desktop-build).
-These builds bundle Electron, Python and SQLite. No skill installation is required.
+[Download ADR Observatory for macOS or Windows](https://github.com/SHcommit/adr-observatory-downloads/releases). The desktop app is independent of the skill. No AI account, Node.js or Python installation is needed. [Verify and install the package](docs/decision-observatory.md#install-a-desktop-build), then choose **Open project**.
 
 ### Screen guide
 

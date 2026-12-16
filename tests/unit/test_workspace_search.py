@@ -100,7 +100,7 @@ def test_filters_bounded_pages_and_root_isolation(tmp_path):
 
 
 def test_shared_parser_subset_and_fenced_headings():
-    fixtures = json.loads((Path(__file__).parents[2] / "apps/observatory/metadata-contract.json").read_text(encoding="utf-8"))
+    fixtures = json.loads((Path(__file__).parents[2] / "tests/fixtures/metadata-contract.json").read_text(encoding="utf-8"))
     for fixture in fixtures:
         assert core.metadata(fixture["text"])[0] == frontmatter.parse(fixture["text"])[0]
     fields, issues = core.metadata("---\nid: ADR-0001\nrelated: [ADR-0002]\n---\n# Imported")

@@ -1,9 +1,11 @@
 # Antigravity CLI adapter
 
+<img src="../../skills/adr-toolkit/assets/bookmark.png" width="64" alt="ADR Toolkit bookmark" />
+
 Antigravity plugins are a `plugin.json` marker file plus optional sibling
 directories (`skills/`, `agents/`, `rules/`), per
 `antigravity.google/docs/cli/plugins/`. This manifest includes `name`,
-`version`, `description`, and `$schema`.
+`version`, `description`, `logo`, and `$schema`. Keep `assets/bookmark.png` with the adapter.
 **Verified against Antigravity's `agy` CLI**: validate, install, discovery,
 and installed script execution are covered by the `harness-parity` CI job and
 can also be run manually — see "Verification status" below.

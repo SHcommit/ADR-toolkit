@@ -10,7 +10,7 @@ import pytest
 from scripts.core.frontmatter import parse
 
 FIXTURES = json.loads(
-    (Path(__file__).parents[2] / "apps/observatory/metadata-contract.json").read_text(encoding="utf-8")
+    (Path(__file__).parents[2] / "tests/fixtures/metadata-contract.json").read_text(encoding="utf-8")
 )
 
 
