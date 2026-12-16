@@ -247,3 +247,11 @@ Minor release: new features, governance hardening, and a new harness adapter.
   catching a broken adapter before a user hits it, not after.
 - Added public repository readiness docs: `CONTRIBUTING.md`, `SECURITY.md`,
   and a pull request template covering ADR impact and local verification.
+
+## Unreleased — Decision Observatory
+
+- Added optional local Electron workspace with recursive Markdown exploration, status/directory filters, D3/Dagre relationships and duplicate/missing-link signals.
+- Documented enterprise ADR practices, writing flexibility, directory conventions and compatibility limits.
+
+- Added desktop Markdown editing, conflict detection and guarded document relocation into folders.
+- Replaced the graph renderer with Cytoscape exploration, typed relationships and focused connections; refreshed navigation styling.
