@@ -1,0 +1,4 @@
+[
+  {"name":"Korean scalars, booleans and block lists","text":"---\nid: ADR-0001\ntitle: '인증 결정을 기록한다'\nstatus: accepted\nrelated:\n  - ADR-0002\nretrospective: false\n---\n# Context\n","expected":{"id":"ADR-0001","title":"인증 결정을 기록한다","status":"accepted","related":["ADR-0002"],"retrospective":false}},
+  {"name":"empty lists and quoted strings","text":"---\nid: ADR-0002\ntitle: \"Use C++\"\nrelated: []\nsuperseded_by: ADR-0003\nretrospective: TRUE\n---\nBody\n","expected":{"id":"ADR-0002","title":"Use C++","related":[],"superseded_by":"ADR-0003","retrospective":true}}
+]

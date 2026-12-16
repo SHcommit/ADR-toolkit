@@ -1,1 +1,24 @@
-{"name":"adr-observatory","private":true,"version":"0.1.0","main":"main.cjs","scripts":{"start":"electron .","build":"vite build","dev":"vite --host 127.0.0.1","test":"node --test workspace.test.cjs"},"dependencies":{"@dagrejs/dagre":"latest","cytoscape":"^3.35.1","d3":"latest"},"devDependencies":{"@playwright/test":"latest","electron":"latest","vite":"latest"}}
+{
+  "name": "adr-observatory",
+  "private": true,
+  "version": "0.1.0",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test workspace.test.cjs view-model.test.cjs metadata.test.cjs core-bridge.test.cjs ipc.test.cjs",
+    "test:ui": "node renderer-smoke.cjs",
+    "test:native": "node electron-smoke.cjs",
+    "installer": "npm run build && install-electron && python packaging/build.py",
+    "portable:windows": "npm run build && install-electron && python packaging/build.py --windows-zip"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "electron": "latest",
+    "markdown-it": "15.1.0",
+    "pdfjs-dist": "6.5.438",
+    "three": "^0.187.0",
+    "vite": "latest"
+  }
+}

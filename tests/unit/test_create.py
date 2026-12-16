@@ -266,3 +266,14 @@ def test_create_has_no_warnings_for_a_clean_body(tmp_path):
 
     assert result["ok"] is True
     assert result["warnings"] == []
+
+
+def test_map_fields_survive_create(tmp_path):
+    folder = tmp_path / "docs/decisions"
+    args = _args(tmp_path, _write_draft(tmp_path, tags=["events"]), folder)
+    args.module = "payments"
+    args.topic = ["events", "retries"]
+    result = create.run(args)
+    data, _ = fm.parse(Path(result["created"]).read_text(encoding="utf-8"))
+    assert data["module"] == "payments"
+    assert data["tags"] == ["events", "retries"]

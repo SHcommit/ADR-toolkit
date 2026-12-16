@@ -11,6 +11,7 @@
     "decision_makers": { "type": "array", "items": { "type": "string" } },
     "related": { "type": "array", "items": { "type": "string" } },
     "affected_paths": { "type": "array", "items": { "type": "string" } },
+    "module": { "type": "string", "minLength": 1 },
     "tags": { "type": "array", "items": { "type": "string" } },
     "retrospective": { "type": "boolean" },
     "locale": { "type": "string", "enum": ["en", "ko", "ja", "zh", "fr", "es", "de", "pt-BR"] },

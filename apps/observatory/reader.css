@@ -1,0 +1,60 @@
+:root{color-scheme:dark;background:#0c0d11;color:#e8eaf1}
+*::-webkit-scrollbar{width:5px;height:5px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#414552;border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:#71778b}
+aside::-webkit-scrollbar{width:3px}
+#app aside{background:#101116;color:#e7e9f2;border-color:#272832}
+#app :is(p,label,small,summary,.workspace-meta,#count,#freshness,#metrics span,.search-snippet,.connection-type,.graph-tools span){color:#b1b6c6}
+#app :is(aside,header,.panel,#diagnostics) :is(button,input,textarea,select,.filter-menu),#file-preview button{color:#e9ecf6;background:#1c1e26;border-color:#323643}
+#app :is(aside,header,.panel) button:hover,#app #list .selected,#file-preview button:hover{background:#2a3041;color:white}
+#app #list button{background:transparent;color:#e4e6f0}
+#app #list button:is(:hover,.selected){background:#262c3c}
+#app :is(header,.panel,#metrics,#diagnostics){background:transparent;border-color:#2b2e38;color:#eef0f7}
+#app :is(#graph,.focus-document,.connection-row,.search-target,.timings,#workspace-notice,.diagnostic-body){background:#161922;color:#e4e7f1;border-color:#343847}
+#app .timings strong{color:white}
+#app .has-errors td:last-child{color:#ff947e}
+#app :is(#save,#welcome-action){background:#5254bf;color:white}
+#app #location{margin:4px 0 14px;font-size:13px}
+#app #location summary{overflow-wrap:anywhere}
+#app #root{white-space:normal;overflow:visible;overflow-wrap:anywhere;user-select:all;padding:8px;margin:4px 0;border:0;background:#191c25;border-radius:6px}
+.rail,.file-top,.strip{display:flex;align-items:center;gap:6px;min-width:0}
+.rail{position:sticky;top:0;z-index:10;background:linear-gradient(105deg,#141a2afc,#11131cfa 55%,#1a1425fb);padding:10px 0;border-bottom:1px solid #303545;backdrop-filter:blur(16px)}
+.rail:has(#overview[hidden]){display:none}
+.strip{overflow-x:auto;white-space:nowrap;padding:4px 18px;mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);scroll-padding-inline:18px}
+.strip::-webkit-scrollbar{height:3px}
+#app .rail button,#file-preview nav button{background:transparent;border:0;border-radius:18px;flex:none;color:#b8bfd0;font-size:13px;padding:6px 12px}
+#app .rail button:is([aria-pressed=true],[aria-current],:hover),#file-preview nav button[aria-current]{color:white;background:linear-gradient(105deg,#294e83,#593c86)}
+#app #overview{font-weight:650;color:#a5cfff}
+#app.editing #sections{display:none}
+#app .panel,.document-reading section{scroll-margin-top:74px}
+.document-reading{max-width:850px;overflow-wrap:anywhere}
+.prose,#app .prose p{font-size:16px;line-height:1.85;color:#d8dce8}
+.prose{overflow:auto}
+.prose :is(pre,code){font-family:ui-monospace,monospace;background:#1b1e28;border-radius:5px;padding:2px 5px;color:#bddbff}
+.prose pre{padding:12px;white-space:pre-wrap}
+.prose table{border-collapse:collapse}
+.prose :is(th,td){border:1px solid #353947;padding:6px 10px}
+.prose blockquote{margin:10px 0;background:#171c28;padding:12px}
+.source-link{color:#97caff}
+#file-preview{background:#101218;color:#eef0fa;width:min(1100px,96vw);height:92vh;max-height:96vh;padding:0;border:1px solid #383c49;border-radius:14px}
+#file-preview[open]{display:flex;flex-direction:column}
+#file-preview::backdrop{background:#020308bb;backdrop-filter:blur(5px)}
+.file-top{padding:12px 18px;justify-content:space-between;border-bottom:1px solid #333746;overflow-wrap:anywhere}
+#file-preview nav{flex:none}
+.file-body{min-height:0;overflow:auto;padding:16px}
+.file-body article,.file-body canvas{display:block;margin:auto}
+#file-preview button:disabled{opacity:.4}
+@media(max-width:640px){#app .rail button{padding:6px 8px}.rail{gap:2px}#app aside{max-height:42vh;overflow:auto}}
+
+#app #search,#app #open{background:#1b1e27;color:#eef0f7;border-color:#343846}
+#app #open:hover{background:#2a3143}
+#app .filter-menu button[aria-selected=true]{background:#30364a}
+#app .rail button{max-width: min(360px,65vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .rail #overview,#app .rail #resume{flex-shrink:0}
+#app .rail #sections{flex:1}
+#app .rail .strip button:hover{background:#272e46}
+#app #save{background:#535bc3}
+#app :is(.connection-row,.focus-document) small{color:#bac2d3}
+#app #reader .prose :is(li,blockquote) p{margin:0}
+#app #reader .prose pre{font-family:ui-monospace,monospace}

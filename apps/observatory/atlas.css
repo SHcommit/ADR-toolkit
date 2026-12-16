@@ -1,0 +1,98 @@
+#atlas[hidden],#overview[hidden]{display:none}
+#atlas{color:#f4f5f8;padding:18px 0 24px;--line:#292b34;--muted:#a5a9b9;--accent:#83baff}
+#app.overview{background:#0c0d11}
+.overview aside{background:#101116;color:#f1f1f5;border-color:#272832;color-scheme:dark}
+.overview aside :is(p,small,label,.workspace-meta,.search-snippet),.overview :is(#count,#freshness,header p,#diagnostics summary){color:#b2b4c2}
+.overview aside :is(button,#search,.filter-menu),.overview #open,.overview header button{background:#1c1e26;color:#eeeef4;border-color:#31333d}
+.overview #list button{color:#e3e4ed}
+.overview #list button:is(:hover,.selected),.overview aside button:hover,.overview header button:hover{background:#282b39}
+.overview header,.overview #diagnostics{color:#f3f4fc;border-color:#292b34}
+.overview header h1{font-size:22px;overflow-wrap:anywhere}
+.overview header>div{min-width:0}
+.overview .diagnostic-body,.overview #workspace-notice{background:white;color:#25262b;padding:16px;border-radius:10px}
+.overview #workspace-notice[hidden]{display:none}
+.overview :is(#reader,#metrics,.panel){display:none!important}
+#atlas button{color:inherit;background:transparent;border:0;min-width:0}
+#atlas button:focus-visible{outline:2px solid #90c5ff;outline-offset:2px}
+#atlas h2{font-size:16px;letter-spacing:-.2px;margin:0;overflow-wrap:anywhere}
+#atlas p,#atlas small{color:var(--muted);font-size:13px;line-height:1.55}
+#atlas .atlas-note{margin:10px 0 18px}
+.pulse-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#atlas .pulse-cards button,.atlas-layout>section,.folder-tree{border:1px solid var(--line);background:linear-gradient(135deg,#191b22,#121318);border-radius:15px;overflow:hidden}
+#atlas .pulse-cards button{text-align:left;position:relative;padding:16px 16px 54px;min-height:132px}
+#atlas .pulse-cards button:hover{border-color:#42444f}
+.pulse-cards span,.topic-keys button{font-size:13px;color:#dfe1eb}
+.pulse-cards span:before,.topic-keys button:before,.hub:before,.star:before{content:'';display:inline-block;background:var(--accent);width:8px;height:8px;margin-right:8px;border-radius:50%;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 55%,transparent)}
+.pulse-cards strong{display:block;font-size:27px;font-variant-numeric:tabular-nums;font-weight:550;letter-spacing:-.8px;margin-top:4px}
+.pulse-cards svg{position:absolute;bottom:0;left:0;height:48px;width:100%;color:var(--accent)}
+.atlas-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);gap:14px}
+.atlas-layout>section,.folder-tree{padding:18px;min-width:0}
+.map-top,.switches,.topic-keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.map-top{justify-content:space-between}
+#atlas .switches button,#atlas .topic-keys button{font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;overflow-wrap:anywhere}
+#atlas button[aria-pressed=true],#atlas .topic-keys button:hover,#atlas .rank-list button:hover{background:#292c36}
+.constellation{height:330px;position:relative;background:radial-gradient(ellipse,#1a1e2c,transparent 75%);margin:0 0 12px}
+.constellation svg{position:absolute;width:100%;height:100%;opacity:.48}
+#atlas .constellation button{position:absolute;transform:translate(-50%,-50%);padding:0;min-height:24px}
+#atlas .hub{z-index:1;max-width:29%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:550;padding:4px 7px!important;background:#15171eee;border-radius:7px}
+#atlas .hub:before{width:12px;height:12px;vertical-align:middle}
+.star{width:24px;height:24px;line-height:1}
+.star:before{width:var(--size);height:var(--size);margin:0;vertical-align:middle}
+.star:hover:before,.star:focus-visible:before{outline:2px solid white;outline-offset:3px}
+.rank-list{max-height:445px;overflow:auto}
+#atlas .rank-list button{width:100%;text-align:left;font-size:14px;display:block;border-top:1px solid var(--line);border-radius:0;padding:12px 4px;overflow-wrap:anywhere}
+#atlas .rank-list .history small{color:#cc94ff}
+#atlas .rank-list .aged small{color:#ffb454}
+.folder-tree{margin-top:14px}
+.folder-tree summary{color:#eaeaf1}
+.folder-tree .topic-keys{margin-top:12px}
+@media(max-width:1160px){.atlas-layout{grid-template-columns:1fr}.pulse-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.constellation{height:280px}#atlas .hub{font-size:13px}.pulse-cards{gap:8px}#atlas .pulse-cards button{padding:12px 8px 46px}.atlas-layout>section{padding:12px}}
+.review-filters{margin-bottom:15px}
+.constellation .highlight :is(line,path){opacity:.15}
+.constellation .highlight .lit{opacity:1}
+.branches{padding-left:14px;margin-top:6px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.branches summary{padding:6px}
+#atlas .branches button{display:block;text-align:left;max-width:100%;overflow-wrap:anywhere}
+#atlas .branches button:hover{background:#272a35}
+#atlas .activity{padding:12px 16px;margin-bottom:14px;border:1px solid var(--line);background:#14151c;border-radius:14px}
+#atlas .activity .switches button[aria-pressed=true]{background:#30323b;border-color:#454752;color:#f6f6fa}
+.activity-bars{display:flex;align-items:stretch;margin:12px 0 5px}
+#atlas .activity-bars button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;gap:5px;height:88px}
+.activity-bars i{width:78%;max-width:64px;background:#8286b5;border-radius:4px 4px 1px 1px}
+.activity-bars button:enabled:hover i{background:#979bc6}
+.activity-bars button[aria-pressed=true] i{background:#b2b5d6}
+.activity-bars button:disabled i{background:#555764}
+.activity-bars[hidden]{display:none}
+#atlas .activity small{font-size:13px;color:#b3b8ca}
+.activity-bars small{height:16px}
+
+#atlas .pulse-cards span:before,#atlas .topic-keys button:before{box-shadow:none}
+.trend-note{position:absolute;bottom:14px;left:16px;font-size:13px;color:#abaebe}
+.activity>small{display:block;margin-top:12px;line-height:1.65}
+#atlas .activity .expand-range{padding:0 6px;background:transparent;border:0;color:#c2c8ed;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.trend-note{left:8px;font-size:12px}#atlas .activity small{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+  .activity-bars i,.activity .switches button,.pulse-cards button,#settings{transition:background-color 160ms ease-out,border-color 160ms ease-out,box-shadow 160ms ease-out}
+  .activity-bars:not([hidden]) i,.pulse-cards svg{animation:chart-in 230ms cubic-bezier(.2,.65,.3,1) backwards}
+}
+@keyframes chart-in{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+#atlas .empty-map{height:0;margin:0}
+#atlas .network{min-width:0}
+#atlas .network p{overflow-wrap:anywhere}
+.map-directory details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.map-directory summary{cursor:pointer;color:#c5cad9;font-size:13px}
+#atlas .map-directory input{width:100%;margin:10px 0;background:#12131a;color:#eee;border:1px solid #393c49;padding:8px;border-radius:6px}
+#atlas .map-directory button:before{display:none}
+#atlas .hub:hover,#atlas .hub:focus-visible{background:#303343}
+
+.constellation.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:8px;height:auto;background:none}
+.group-grid svg{display:none}
+#atlas .group-grid .hub{position:static;transform:none;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);min-height:44px}
+#atlas .map-trail{display:flex;align-items:center;gap:10px;margin:6px 0 10px;min-width:0}
+#atlas .map-trail button{display:inline-flex;align-items:center;gap:8px;flex:none;background:transparent;color:#c7cbd8;border:0;padding:5px 8px;margin-left:-6px;border-radius:6px;font-size:13px}
+#atlas .map-trail button:before{content:'';width:6px;height:6px;border-left:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg)}
+#atlas .map-trail button:hover{background:#292c36;color:white}
+.map-trail span{color:#808697}
+.map-trail strong{color:#eceef7;font-weight:500;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.map-trail button{transition:background-color .16s,color .16s}}

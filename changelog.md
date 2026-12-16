@@ -4,6 +4,45 @@ Lightweight human-readable summary of meaningful repository changes.
 
 ## Unreleased
 
+- Honor repository ADR paths across CLI commands, persist custom paths on fresh init, preview metadata, check related IDs before saving and search by module.
+
+- Explore shared topics and module links without paging through the map. Search single-document tags separately.
+
+- Meet the bookmark guide at first launch. Reopen help with ? and browse the sidebar with one scrollbar.
+
+- Assign decision topics and owning modules during creation. Home reveals charts in sequence and sidebar paging keeps navigation in place.
+
+- Keep the sidebar steady when selecting documents and page through files or search results ten at a time.
+
+- Explore cumulative decision trends and local Git changes by day, weekday or month. ADR drafting now checks evidence for related IDs.
+
+- Search PDF pages and follow citations alongside Markdown decisions. Observatory adds English and Korean settings, clearer Home navigation, connection trees and session diagnostics below the map.
+
+- Added a dark reader, sticky Home and section navigation, collapsible paths and read-only local Markdown/PDF previews.
+
+- Observatory detects project decision directories before indexing. The overview
+  separates topic hints from explicit relationships, shows dated review queues,
+  distinct neighbor counts and an expandable folder browser.
+
+- Added macOS arm64/x64 disk images, Windows x64 per-user installer and portable ZIP builds with bundled document runtimes and SHA-256 checksums.
+
+- Observatory now retries indexing after completed saves and moves, preserves search on refresh, filters links by module and shows local session diagnostics.
+
+- Added search counterexamples, a proposed local diagnostics view and release criteria to the Observatory report. Distinguished ADR evidence from review hypotheses.
+
+- Refined the report's search concept with a primary native search field, secondary filters, flatter evidence results and persistent input across empty/loading/error examples.
+
+- Improved desktop first-run guidance, reader-first content order, loading/edit guards, empty-search recovery and error announcements. Added isolated renderer usability checks and an open-source adoption review.
+
+- Added an offline visual report of the Observatory architecture, search/save pipelines and four interactive screen concepts, generated from report.json with responsive browser checks.
+
+- Connected Observatory scanning and save validation to the Python CLI core; added disposable SQLite section search with snippets, source positions, exact-ID priority and stale-source detection. Added link-impact move previews and a read-only search evaluator.
+
+- Added section reading before source editing, unsupported metadata diagnostics and ADR lifecycle field protection in Observatory. Extended decision review guidance with audience, business impact and evidence boundaries.
+
+- Stabilized desktop title/path search across document reads, bounded relationship text rendering, and removed redundant post-edit scans. Added desktop tests/build CI for three operating systems.
+- Added evidence-based document review and retrieval evaluation guidance to the ADR skill, with an implementation assessment and prioritized roadmap.
+
 - Added `.github/workflows/stale.yml` for scale-triggered stale issue and PR lifecycle automation (#23).
 - Expanded `harness-parity` CI job to verify `create`, `search`, `graph`, and `check` commands across Codex, Antigravity, and Gemini CLI adapters (#28).
 - Added step-by-step tutorial for adding new harness adapters in `adapters/README.md` (#33).
@@ -248,7 +287,17 @@ Minor release: new features, governance hardening, and a new harness adapter.
 - Added public repository readiness docs: `CONTRIBUTING.md`, `SECURITY.md`,
   and a pull request template covering ADR impact and local verification.
 
-## Unreleased — Decision Observatory
+## Unreleased
+
+- Added a dark reader, sticky Home and section navigation, collapsible paths and read-only local Markdown/PDF previews.
+
+- Observatory detects project decision directories before indexing. The overview
+  separates topic hints from explicit relationships, shows dated review queues,
+  distinct neighbor counts and an expandable folder browser.
+
+- Added macOS arm64/x64 disk images, Windows x64 per-user installer and portable ZIP builds with bundled document runtimes and SHA-256 checksums.
+
+- Observatory now retries indexing after completed saves and moves, preserves search on refresh, filters links by module and shows local session diagnostics. — Decision Observatory
 
 - Added optional local Electron workspace with recursive Markdown exploration, status/directory filters, D3/Dagre relationships and duplicate/missing-link signals.
 - Documented enterprise ADR practices, writing flexibility, directory conventions and compatibility limits.

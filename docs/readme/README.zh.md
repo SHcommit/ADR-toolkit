@@ -1,16 +1,11 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](../../README.md) &nbsp;&nbsp;
-[한국어](README.ko.md) &nbsp;&nbsp;
-[日本語](README.ja.md) &nbsp;&nbsp;
-[简体中文](README.zh.md) &nbsp;&nbsp;
-[Français](README.fr.md) &nbsp;&nbsp;
-[Español](README.es.md) &nbsp;&nbsp;
-[Deutsch](README.de.md)
-
+  <img src="../../apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>用 Markdown 记录决策理由，追溯相关文档和依据。</strong></p>
+<p align="center"><a href="#快速上手">快速上手</a> &nbsp; · &nbsp; <a href="#安装-electron">安装 Electron</a> &nbsp; · &nbsp; <a href="#界面指南">界面指南</a> &nbsp; · &nbsp; <a href="#安装">安装技能</a></p>
+
+<p align="center"><a href="../../README.md">English</a> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="README.fr.md">Français</a> &nbsp; · &nbsp; <a href="README.es.md">Español</a> &nbsp; · &nbsp; <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
   <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
@@ -23,6 +18,54 @@
 ADR Toolkit 是面向 agent 的 Architecture Decision Record 工具。它会先检查
 仓库和已有决策，再提出问题；用经过人工确认的 MADR 记录新决策；并把 diff
 与 Accepted ADR 中的 `constraints:` 规则进行比较，报告结构性冲突。
+
+## 快速上手
+
+启动后打开 [docs/decisions](../decisions/)，搜索 [ADR-0001](../decisions/0001-record-architecture-decisions.md)。阅读文档无需 AI 账号或技能。
+
+请助手查找 ADR 目录，初始化前列出将要创建的文件。让它根据代码起草支付重试采用指数退避的原因、备选方案、缺点和相关 ADR。核对主题 `retries` 和负责模块 `payments`，批准保存后检查 Git 差异及已采纳的约束。
+
+## 安装 Electron
+
+v1.1.2 仅包含技能和 Python 包。请在 macOS 或 Windows 上安装 Git 和 Node.js 22，然后在终端或 PowerShell 执行以下命令。
+
+```sh
+git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
+cd ADR-toolkit
+```
+
+在仓库根目录按[操作系统配置 Python](../decision-observatory.md#run-locally)。npm 会安装 Electron。
+
+```sh
+cd apps/observatory
+npm ci
+npm run build
+npm start
+```
+
+以后在应用目录执行 `npm start` 即可。新终端需先重新设置 `ADR_TOOLKIT_PYTHON`。如果有[已验证的安装包](../decision-observatory.md#install-a-desktop-build)，macOS 使用 arm64 或 x64 的 DMG，Windows x64 使用 EXE 或完整解压的 ZIP。若系统阻止运行，请从源码启动。
+
+## 界面指南
+
+**Settings → Language** · 界面支持英语和韩语。点击 **?** 可重新查看入门引导。
+
+|界面|操作|
+|---|---|
+| **Open project** | 自动识别项目的 ADR 目录，或直接为指定文件夹建立索引。单独打开文件仅供预览。 |
+| **Home · Activity** | 按状态筛选。采纳满 365 天的文档会被标为待复核。切换最近 12 个月、30 天或按星期分组，点击柱形查看决策日期或本地 Git 变更对应的文档。 |
+| **Decision map** | 主题依据 `tags`，模块依据 `module` 或文件夹，连线表示显式引用。点击分组进入，按 Esc 返回。 |
+| **Search · Document** | 按 ID 或正文搜索，按状态和文件夹筛选，跳转到段落或 PDF 页面。纯图片 PDF 无法搜索正文。编辑或移动会改变 Markdown 原件，PDF 只读。 |
+| **Local diagnostics** | 地图下方显示索引耗时、队列、失败记录和首次搜索后的延迟。本地索引保存正文。切换分支后请刷新；若保存后只有索引失败，仅重试索引。 |
+
+目录优先级 — `--dir` → `ADR_DIR` → `.adr-toolkit.json` (`adr_dir`) → `docs/decisions`.
+
+搜索需要同时满足两个条件，相关文档只需满足其一。请在预览中核对路径、元数据和引用。
+
+```sh
+python skills/adr-toolkit/scripts/adr.py search --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py related --module payments --keyword retry
+python skills/adr-toolkit/scripts/adr.py create --input draft.json --dry-run
+```
 
 ## 功能
 
@@ -50,7 +93,7 @@ skills 的位置，然后按照对应的 adapter README 操作。
 没有 AI harness 时也可以使用 interactive CLI。
 
 ```bash
-python skills/adr-toolkit/scripts/adr.py create --interactive --dir docs/decisions --json
+python skills/adr-toolkit/scripts/adr.py create --interactive --json
 ```
 
 ## 语言和仓库配置

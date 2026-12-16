@@ -1,0 +1,82 @@
+.brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px}
+#app .rail #settings{color:#d0d3dd;border-radius:8px;font-size:13px;background:transparent;border:1px solid #393d48;padding:5px 10px}
+#preferences{width:min(360px,92vw);background:#171a23;color:#f1f4ff;border:1px solid #343948;border-radius:16px;padding:22px}
+#preferences::backdrop{background:#0204099c;backdrop-filter:blur(7px)}
+#preferences fieldset{border:0;margin:16px 0;padding:0}
+#preferences label{display:flex;gap:10px;align-items:center;font-size:15px;color:#e9edff;padding:8px 12px;border-radius:10px;background:#202533}
+#preferences input{width:16px;margin:0;accent-color:#92a8ff}
+#preferences button{background:#373f63;border-color:transparent}
+#app .rail{padding:10px 0;gap:5px;background:#0c0d11f5;border-bottom:1px solid #262931}
+#app .rail #overview,#app .rail #resume{border-radius:7px;padding:6px 12px;color:#a7b0c1}
+#app .rail :is(#overview,#resume)[aria-pressed=true]{background:#252b38;color:white}
+#app .rail .strip{margin-left:8px;border-left:1px solid #414655}
+#app .rail .strip button{border-radius:6px;background:transparent}
+#app .rail .strip button[aria-current]{color:#adcfff;background:linear-gradient(100deg,#28457488,#26355740)}
+#app header{min-height:64px;border-bottom:0}
+#app .graph-tools{display:none}
+#app #graph{background:#12141c;padding:16px}
+#app .graph-center{margin:0;background:linear-gradient(115deg,#20293d,#1b1e2b)}
+#app .connection-pager{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+#app .connection-list:before,#app .relation-list .connection-row:before{display:none}
+#app .connection-list{border-color:#506585;padding-top:6px;margin-left:15px}
+#app .connection-row:before{background:#506585}
+.relation-list{display:grid;gap:6px}
+#app .connection-row:hover{background:#232c42}
+#app .connection-type{color:#a7caff;overflow-wrap:anywhere}
+#app .connection-row strong{overflow-wrap:anywhere}
+#app #diagnostics{margin:16px 0;border:1px solid #292d38;border-radius:14px;background:#15171e;padding:4px 16px}
+#app #diagnostics summary{color:#e6ebfa;font-size:15px}
+#app #diagnostics .diagnostic-body{background:transparent;padding:0;max-width:none}
+#app #diagnostics .timings{background:#1c202a}
+#app #diagnostics :is(th,td){border-color:#303441}
+#app #diagnostics .latency-bars{border-color:#303441}
+#app #diagnostics .latency-bars span{background:linear-gradient(#87adff,#536cb8)}
+#atlas .pulse-cards button[aria-pressed=true]{background:#21232b;border-color:transparent;box-shadow:inset 0 0 0 .5px #777985}
+#atlas .pulse-cards button:focus-visible{outline:1px solid #b1bbd0;outline-offset:2px}
+#atlas .pulse-cards button:focus:not(:focus-visible){outline:none}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #diagnostics[open] .diagnostic-body,.document-reading,.folder-tree,#preferences[open]{animation:arrive .42s cubic-bezier(.18,.78,.22,1) backwards}
+.folder-tree{animation-delay:215ms}
+}
+
+@media(max-width:640px){#app #diagnostics{padding:4px 9px}.diagnostic-body table{font-size:13px}#app #diagnostics :is(th,td){padding:6px 2px;overflow-wrap:anywhere}}
+#app .rail:has(#overview[hidden]){display:flex;justify-content:flex-end}
+#app .rail .workspace-tools{margin-left:auto;flex:none;gap:12px}
+#app .rail #refresh{display:flex;align-items:center;gap:6px;background:#1e2330;border:1px solid #303643;color:#e0e6f0;padding:5px 9px;border-radius:8px}
+#app:not(.overview) main>header:has(+ #metrics:not([hidden])){display:none}
+#app:not(.overview) .rail #count{display:none}
+#app.overview main>header{padding-top:20px;padding-bottom:0}
+#app.overview main>header p{margin-bottom:0}
+#app .rail .workspace-tools #freshness{max-width:190px;white-space:normal}
+#app #diagnostics .timings div{display:block}
+#app #diagnostics .timings strong{display:block;font-size:19px}
+#app #diagnostics .diagnostic-body table{table-layout:fixed}
+@media(max-width:1080px){#app:not(.overview) .rail #freshness{display:none}}
+@media(max-width:980px){#app .rail #freshness,#app .rail #count{display:none}}
+@media(max-width:640px){#app .rail #refresh{font-size:0;gap:0;width:38px;justify-content:center}#app .rail .strip{margin-left:0}}
+
+#app .rail #settings:hover{background:#232530}
+@media(max-width:640px){#app .rail .workspace-tools{gap:8px}}
+#app .rail :is(#overview,#resume):hover,#app .rail .strip button:hover{background:#292c36;color:#fff}
+#app aside .filter-menu button:is(:hover,:focus-visible){background:#ffffff17;color:#fff}
+#app .page-nav:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;color:#c1c5d0;font-size:13px;padding:6px 0;font-variant-numeric:tabular-nums}
+#app #list-pages{position:sticky;top:0;z-index:2;background:#101116}
+#app .page-nav button,#app .page-nav input{width:32px;min-height:30px;padding:0;margin:0;text-align:center;border:1px solid #343642;background:#1a1c24;color:white;border-radius:6px}
+#app .page-nav input{width:50px;appearance:textfield}
+.page-nav input::-webkit-inner-spin-button{appearance:none}
+#app .page-nav button{font-size:19px;line-height:1}
+#app .page-nav button:enabled:hover{background:#292c36}
+@media(prefers-reduced-motion:no-preference){
+  main,.file-body,html{scroll-behavior:smooth}
+  #app .rail button,#app .filter-menu button,#app #list button,#atlas .topic-keys button,#atlas .rank-list button,.page-nav button{transition:background-color .16s ease,color .16s ease}
+  #atlas .activity-bars button:enabled i{transform-origin:center bottom;animation:bar-rise .42s cubic-bezier(.22,.7,.28,1) backwards}
+  .pulse-cards svg{transform-origin:center bottom;animation:draw-trend .55s .27s cubic-bezier(.22,.7,.28,1) backwards}
+  .constellation svg,.rank-list>button,.filter-menu:not([hidden]){animation:surface-in .22s ease-out backwards}
+  .constellation :is(line,path){transition:opacity .16s ease}
+}
+@keyframes bar-rise{from{transform:scaleY(0);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@keyframes surface-in{from{opacity:.3;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes draw-trend{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#app aside{overflow-anchor:none}
+#atlas .topic-keys button[data-declared=true]:before{border-radius:2px}

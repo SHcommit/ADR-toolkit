@@ -1,16 +1,11 @@
-# ADR Toolkit
-
 <p align="center">
-
-[English](README.md) &nbsp;&nbsp;
-[한국어](docs/readme/README.ko.md) &nbsp;&nbsp;
-[日本語](docs/readme/README.ja.md) &nbsp;&nbsp;
-[简体中文](docs/readme/README.zh.md) &nbsp;&nbsp;
-[Français](docs/readme/README.fr.md) &nbsp;&nbsp;
-[Español](docs/readme/README.es.md) &nbsp;&nbsp;
-[Deutsch](docs/readme/README.de.md)
-
+  <img src="apps/observatory/mascot/bookmark.png" width="112" height="112" alt="" />
 </p>
+<h1 align="center">ADR Toolkit</h1>
+<p align="center"><strong>Record why a decision was made. Follow the evidence when the code changes.</strong></p>
+<p align="center"><a href="#how-to-use">How to use</a> &nbsp; · &nbsp; <a href="#desktop-setup">Install Electron app</a> &nbsp; · &nbsp; <a href="#screen-guide">Screen guide</a> &nbsp; · &nbsp; <a href="#agent-skill">Install skill</a></p>
+
+<p align="center"><a href="README.md">English</a> &nbsp; · &nbsp; <a href="docs/readme/README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="docs/readme/README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="docs/readme/README.zh.md">简体中文</a> &nbsp; · &nbsp; <a href="docs/readme/README.fr.md">Français</a> &nbsp; · &nbsp; <a href="docs/readme/README.es.md">Español</a> &nbsp; · &nbsp; <a href="docs/readme/README.de.md">Deutsch</a></p>
 
 <p align="center">
   <a href="https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2"><img src="https://img.shields.io/badge/release-v1.1.2-0b8fd3?style=flat" alt="Release: v1.1.2" /></a>
@@ -20,18 +15,25 @@
   <img src="https://img.shields.io/badge/README_languages-7-0b8f3a?style=flat" alt="README languages: 7" />
 </p>
 
-An agent-native Architecture Decision Record toolkit: it inspects your
-repository and existing decisions before asking questions, records new
-decisions with a human-approved MADR, and checks a diff against Accepted
-decisions for structural conflicts — all before anything gets written.
+An Architecture Decision Record (ADR) explains a choice, the alternatives and
+the trade-offs. ADR Toolkit keeps these records in your repository. The **agent
+skill** drafts them with you. **Decision Observatory**, the optional Electron
+app, lets teammates read, search and explore them without an AI account.
 
-Kafka got introduced into a production system once, and the person who
-made that call left the company. Nobody could say why Kafka was chosen
-over the alternatives, what problem it solved, or what was consciously
-traded away. ADR Toolkit exists so that, going forward, the *reason*
-behind a structural decision survives as long as the code does — written
-by inspecting the repository first, not invented, and findable by a
-successor (human or agent) in under a minute.
+## How to use
+
+**Try it with this repository.** [Start the desktop app](#desktop-setup),
+open [docs/decisions](docs/decisions/) and search for `ADR-0001`. Read
+[the first decision](docs/decisions/0001-record-architecture-decisions.md)
+to see why the toolkit records its own design choices.
+
+**Record a decision in your project.** [Install the skill](#agent-skill),
+open the project in your agent and try these prompts in order.
+
+1. **Set up** — “Use adr-toolkit to check whether this project already has ADRs. If needed, show me what you would initialize.”
+2. **Draft** — “Document why we chose exponential backoff for payment retries. Check the code, alternatives and related ADRs. Show me the draft before saving.”
+3. **Review** — Confirm the trade-offs, status, [topics and module](#organize-the-decision-map). After saving, review the Markdown diff and commit it with the code.
+4. **Check a change** — “Check this diff against accepted ADRs. Show the matching constraint and evidence for each finding.”
 
 ## What it does
 
@@ -48,6 +50,63 @@ draft) is the agent's job; file writes, ID assignment, and validation
 never are. See [`examples/`](examples/) for real-world usage examples ([Basic usage](examples/basic-usage.md), [Constraint enforcement](examples/check-constraints.md), [Dependency graphs](examples/graph-visualization.md), [Multilingual ADRs](examples/multilingual-adr.md), and [Quickstart](examples/quickstart.md)), or [`docs/decisions/`](docs/decisions/) for this toolkit's own dogfooded ADRs.
 
 ## Install
+
+### Desktop setup
+
+**Desktop beta.** The [v1.1.2 release](https://github.com/SHcommit/ADR-toolkit/releases/tag/v1.1.2)
+contains the skill and Python packages only. You can run the Electron app from
+source on **macOS or Windows**. Node.js 22 with npm installs Electron locally.
+
+For a fresh copy, install Git and run these commands in Terminal or PowerShell.
+If you already have this checkout, start at the repository root and skip the clone.
+
+```sh
+git clone --branch develop https://github.com/SHcommit/ADR-toolkit.git
+cd ADR-toolkit
+```
+
+If your checkout
+contains `apps/observatory/packaging/pdf-requirements.txt`, first complete
+[the Python setup for this version](docs/decision-observatory.md#run-locally).
+Then, from the repository root, run:
+
+```sh
+cd apps/observatory
+npm ci
+npm run build
+npm start
+```
+
+On subsequent launches, run `npm start` from the same directory. In a fresh shell, set `ADR_TOOLKIT_PYTHON` again if using the PDF environment. Rebuild
+after updating the source. In older builds choose **Open directory** and
+select `docs/decisions` directly.
+
+**Already have a trusted desktop build?** Follow the [macOS DMG and Windows
+installer or portable ZIP instructions](docs/decision-observatory.md#install-a-desktop-build).
+These builds bundle Electron, Python and SQLite. No skill installation is required.
+
+### Screen guide
+
+Start with **Open project**.
+For a walkthrough, select **?** next to the bookmark. Use **Settings → Language**
+to switch between English and Korean.
+
+| Where | What you can do |
+| --- | --- |
+| Sidebar | **Open project** detects the ADR folder. **Open exact folder** indexes a custom directory. **Open Markdown or PDF** previews a single file outside the index. |
+| Home | Select Documents, Accepted, Review or Historical to inspect the matching records. Review flags accepted decisions at least 365 days old for a human check. |
+| [Activity](docs/decision-observatory.md#home-activity) | Start with 12 months, switch to 30 days or weekdays, and select a bar to list documents. Decision dates and local Git commits answer different questions. |
+| [Decision map](#organize-the-decision-map) | Explore topics, modules and direct references. Choose a group, then a document. Use the breadcrumb or Esc to return from a group. |
+| Search | Filter by status or folder. Search an ID or phrase to jump to a Markdown section or PDF page. Scanned images require a text layer for body search. |
+| Document | Navigate headings, follow connections, edit Markdown or move a file after reviewing the preview. PDFs are read-only. **Home** returns to the dashboard. |
+| Refresh and diagnostics | **Watching** tracks local edits. Refresh after a branch switch. Below the map, **Local diagnostics** shows session timings, queue depth and failures. |
+
+Opening a folder builds a [local SQLite index](docs/workspace-search.md) containing
+document text. Save and Move change source files. Use Git for history. If the
+write succeeded but indexing failed, choose **Retry indexing** to rebuild the
+index without repeating the write. [Recovery guide](docs/decision-observatory.md#recovery-and-local-diagnostics).
+
+### Agent skill
 
 `skills/adr-toolkit/` is one self-contained, harness-agnostic package —
 copy or symlink it wherever your harness looks for skills, then point one
@@ -165,6 +224,17 @@ automatically.
 
 ## Search
 
+Directory selection follows `--dir`, `ADR_DIR`, then `adr_dir` in
+`.adr-toolkit.json`. Without an override the CLI looks for conventional
+folders starting with `docs/decisions`. A fresh `init --dir architecture/records`
+saves the custom location. Existing config files are preserved.
+
+Use `search --module payments --keyword retry` to require both conditions.
+Use `related --module payments --keyword retry` to collect candidates matching
+either condition. Read the candidates before linking them. Inspect the path and
+`frontmatter` from `create --input draft.json --dry-run`. Both preview and save
+reject missing, ambiguous, malformed, repeated and self-referencing related IDs.
+
 Find an existing ADR by keyword (title **and** body), tags, status, or the
 file path it governs — without opening every file:
 
@@ -208,6 +278,44 @@ untruncated count and `truncated` is `total > count`.
 `search` is a general lookup command ("has this been decided before?"), distinct
 from `related` (used during RECORD's DISCOVER stage to find precedent for a
 *new* draft, with a broader OR-across-fields match).
+
+## Organize the Decision map
+
+Ask the skill to record an ADR with topics and an owning module. For example,
+“Record the retry policy under payments, tag it retries and idempotency, and
+show me related decisions before saving.” Review the suggested names alongside
+the draft. Reuse existing names so the map stays consistent.
+
+| Map view | Draft field | Example |
+| --- | --- | --- |
+| Topics | `tags` (one or more reusable subjects) | `["retries", "idempotency"]` |
+| Modules | `module` (one optional owner) | `"payments"` |
+| Links | `related` (confirmed ADR IDs) | `["ADR-0003"]` |
+
+Use either classification or both. In Electron, switch views under **Home → Decision map**.
+Shared topics appear in the overview. Expand **Single-document tags** to open
+a tagged document directly. Search the group directory for topics and modules
+outside the visible selection. Select a group to see its members and use
+**Overview** to return. Untagged
+documents can form inferred topics from shared words. A missing module falls
+back to the folder. Group membership alone never creates an ADR link.
+
+For an existing JSON draft, the CLI accepts these fields directly or as options.
+Repeat `--topic` to add tags. A conflicting module stops creation.
+
+```bash
+python skills/adr-toolkit/scripts/adr.py create --input draft.json --module payments --topic retries --topic idempotency --dry-run --json
+```
+
+After reviewing the preview, remove `--dry-run` to save. To classify existing
+records, edit the Markdown frontmatter in place, keeping the ADR ID intact.
+
+```yaml
+module: payments
+tags:
+  - retries
+  - idempotency
+```
 
 ## Relationship graph
 

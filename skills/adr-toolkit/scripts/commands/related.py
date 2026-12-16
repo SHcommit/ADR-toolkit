@@ -9,6 +9,7 @@ from scripts.core.query import matches_keyword, matches_paths_exact, matches_tag
 def run(args) -> dict:
     adr_dir = Path(args.dir)
     query_paths = set(getattr(args, "paths", None) or [])
+    module = getattr(args, "module", None)
     query_tags = set(getattr(args, "tags", None) or [])
     keyword = (getattr(args, "keyword", None) or "").lower()
 
@@ -25,6 +26,8 @@ def run(args) -> dict:
             continue
 
         reasons = []
+        if module and data.get("module") == module:
+            reasons.append(f"module match: {module}")
 
         path_overlap = matches_paths_exact(query_paths, data.get("affected_paths"))
         if path_overlap:
@@ -43,6 +46,7 @@ def run(args) -> dict:
                 "filename": entry.name,
                 "title": data.get("title"),
                 "status": data.get("status"),
+                **({"module": data["module"]} if "module" in data else {}),
                 "reasons": reasons,
             })
 

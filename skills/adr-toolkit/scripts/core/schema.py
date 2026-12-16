@@ -22,6 +22,7 @@ REQUIRED_FIELDS = {
 }
 
 OPTIONAL_FIELDS = {
+    "module": str,
     "locale": str,
     "supersedes": list,
     "superseded_by": str,
@@ -49,6 +50,18 @@ def validate_frontmatter(data: dict) -> list:
                 f"field {field!r} must be {expected_type.__name__}, "
                 f"got {type(data[field]).__name__}"
             )
+
+    module = data.get("module")
+    if isinstance(module, str) and (
+        not module.strip() or module != module.strip() or len(module.splitlines()) != 1
+        or module.lower() in {"true", "false"} or module.startswith(("[", "{", "|", ">", "'", '"'))
+    ):
+        errors.append("module must be a nonempty single-line name")
+    if isinstance(data.get("tags"), list) and any(
+        not isinstance(tag, str) or not tag.strip() or len(tag.splitlines()) != 1 or tag != tag.strip()
+        for tag in data["tags"]
+    ):
+        errors.append("tags must contain nonempty single-line names")
 
     if isinstance(data.get("id"), str) and not ID_RE.match(data["id"]):
         errors.append(f"id {data['id']!r} does not match ADR-NNNN")

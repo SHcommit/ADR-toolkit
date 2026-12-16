@@ -21,6 +21,11 @@ items to a later round.
 4. What negative consequence was knowingly accepted?
 5. What condition should cause this decision to be revisited?
 
+Adapt wording to the actual reader. For relevant business or operational choices,
+include evidenced cost, schedule, migration, training and support consequences
+under the existing driver/downside questions; do not add a compulsory second
+checklist interview. Refer to `decision-review.md` for review and evidence rules.
+
 ## What not to ask
 
 - A library name or version already visible in a dependency manifest -

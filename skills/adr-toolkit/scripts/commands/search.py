@@ -15,6 +15,7 @@ def run(args) -> dict:
     adr_dir = Path(args.dir)
     adr_id = getattr(args, "id", None)
     keyword = (getattr(args, "keyword", None) or "").lower()
+    module = getattr(args, "module", None)
     query_tags = set(getattr(args, "tags", None) or [])
     status = getattr(args, "status", None)
     path = getattr(args, "path", None)
@@ -33,6 +34,10 @@ def run(args) -> dict:
             continue
 
         matched_in = []
+        if module:
+            if data.get("module") != module:
+                continue
+            matched_in.append("module")
 
         if adr_id:
             if data.get("id") != adr_id:
@@ -71,6 +76,7 @@ def run(args) -> dict:
             "path": str(Path(args.dir) / entry.name),
             "title": data.get("title"),
             "status": data.get("status"),
+            **({"module": data["module"]} if "module" in data else {}),
             "tags": data.get("tags", []),
             "matched_in": matched_in,
             "_body": body,  # used only for ranking below, stripped before returning
@@ -95,6 +101,7 @@ def run(args) -> dict:
             "keyword": getattr(args, "keyword", None),
             "tags": getattr(args, "tags", None),
             "status": status,
+            **({"module": module} if module else {}),
             "path": path,
             "limit": limit,
         },
