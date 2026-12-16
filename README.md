@@ -20,6 +20,12 @@ the trade-offs. ADR Toolkit keeps these records in your repository. The **agent
 skill** drafts them with you. **Decision Observatory**, the optional Electron
 app, lets teammates read, search and explore them without an AI account.
 
+## Explore 5,001 documents
+
+The packaged macOS app shows Northstar, a fictional project with 5,000 Markdown files and one PDF. The cards summarize current status. The bars group decisions by date.
+
+![Explore 5,001 documents](docs/images/demo-home.png)
+
 ## How to use
 
 **Try it with this repository.** [Start the desktop app](#desktop-setup),
@@ -90,6 +96,39 @@ These builds bundle Electron, Python and SQLite. No skill installation is requir
 Start with **Open project**.
 For a walkthrough, select **?** next to the bookmark. Use **Settings → Language**
 to switch between English and Korean.
+
+### Find a decision in the text
+
+Search for `idempotency key`. Three Markdown documents and a PDF match. Open the payment decision to jump to the paragraph explaining how retries avoid duplicate charges.
+
+![Find a decision in the text](docs/images/demo-search.png)
+
+<details>
+<summary>Explore modules</summary>
+
+Open Modules to compare the payments and orders groups. Lines show explicit references across modules.
+
+![Explore modules](docs/images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>Follow the evidence</summary>
+
+Related decisions shows six direct neighbors of ADR-0001, including the checkout report.
+
+![Follow the evidence](docs/images/demo-links.png)
+
+</details>
+
+<details>
+<summary>Read a PDF search result</summary>
+
+Search for `original charge ID` to open page 2 of the report. The example shows three requests and one charge.
+
+![Read a PDF search result](docs/images/demo-pdf.png)
+
+</details>
 
 | Where | What you can do |
 | --- | --- |

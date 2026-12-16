@@ -19,6 +19,12 @@ ADR Toolkit 是面向 agent 的 Architecture Decision Record 工具。它会先�
 仓库和已有决策，再提出问题；用经过人工确认的 MADR 记录新决策；并把 diff
 与 Accepted ADR 中的 `constraints:` 规则进行比较，报告结构性冲突。
 
+## 浏览 5,001 份文档
+
+在 macOS 应用中打开虚构项目 Northstar，查看 5,000 份 Markdown 和 1 份 PDF 的状态卡片，并按决策日期查看月度分布。
+
+![浏览 5,001 份文档](../images/demo-home.png)
+
 ## 快速上手
 
 启动后打开 [docs/decisions](../decisions/)，搜索 [ADR-0001](../decisions/0001-record-architecture-decisions.md)。阅读文档无需 AI 账号或技能。
@@ -48,6 +54,39 @@ npm start
 ## 界面指南
 
 **Settings → Language** · 界面支持英语和韩语。点击 **?** 可重新查看入门引导。
+
+### 搜索决策依据
+
+搜索 `idempotency key`，找到 3 份 Markdown 和 1 份 PDF。打开支付重试文档，直接跳转到解释如何避免重复扣款的段落。
+
+![搜索决策依据](../images/demo-search.png)
+
+<details>
+<summary>按模块浏览</summary>
+
+在 Modules 中比较支付和订单模块。连线表示跨模块的显式引用。
+
+![按模块浏览](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>追溯关联证据</summary>
+
+点击 Related decisions 查看与 ADR-0001 直接关联的 6 份文档，包括支付测试报告。
+
+![追溯关联证据](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>打开 PDF 搜索结果</summary>
+
+搜索 `original charge ID`，直达报告第 2 页，查看 3 次请求只扣款 1 次的示例。
+
+![打开 PDF 搜索结果](../images/demo-pdf.png)
+
+</details>
 
 |界面|操作|
 |---|---|

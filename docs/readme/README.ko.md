@@ -19,6 +19,12 @@ ADR Toolkit은 agent-native Architecture Decision Record 도구입니다. 저장
 기존 결정을 먼저 살펴본 뒤 질문하고, 승인된 MADR 형식으로 새 결정을 기록하며,
 Accepted ADR의 `constraints:` 규칙과 diff를 비교해 구조적 충돌을 확인합니다.
 
+## 문서 5,001건을 다루는 화면
+
+macOS용으로 패키징한 앱에서 가상 프로젝트 Northstar를 열었습니다. Markdown 5,000건과 PDF 1건의 현재 상태를 카드로 확인하고, 결정일 기준 월별 분포를 막대그래프로 살펴봅니다.
+
+![문서 5,001건을 다루는 화면](../images/demo-home.png)
+
 ## 사용법
 
 **먼저 읽어보기** — 아래 설치 방법으로 앱을 실행한 다음 이 저장소의
@@ -68,6 +74,39 @@ Windows x64는 설치용 EXE를 실행하거나 휴대용 ZIP 전체를 풀고 `
 
 **Settings → Language → 한국어**로 전환할 수 있습니다.
 첫 실행 안내를 건너뛰어도 책갈피 옆 **?**에서 다시 볼 수 있습니다.
+
+### 본문에서 결정 이유 찾기
+
+`idempotency key`를 검색하면 Markdown 3건과 PDF 1건이 나옵니다. 결제 재시도 문서를 열면 중복 청구를 막는 방법이 적힌 문단으로 바로 이동합니다.
+
+![본문에서 결정 이유 찾기](../images/demo-search.png)
+
+<details>
+<summary>모듈별로 보기</summary>
+
+Modules에서 결제와 주문 모듈을 비교합니다. 선은 서로 다른 모듈의 문서가 명시적으로 참조하는 관계입니다.
+
+![모듈별로 보기](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>연결된 근거 따라가기</summary>
+
+Related decisions를 누르면 ADR-0001과 직접 연결된 문서 6건이 표시됩니다. 결제 테스트 보고서도 여기서 찾을 수 있습니다.
+
+![연결된 근거 따라가기](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>PDF 검색 결과 열기</summary>
+
+`original charge ID`를 검색해 보고서 2쪽으로 이동합니다. 예시에서는 결제를 세 번 요청해도 한 번만 청구됐습니다.
+
+![PDF 검색 결과 열기](../images/demo-pdf.png)
+
+</details>
 
 | 화면 | 사용하는 방법 |
 | --- | --- |

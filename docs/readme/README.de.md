@@ -20,6 +20,12 @@ untersucht zuerst das Repository und bestehende Entscheidungen, stellt nur die
 notigen Fragen, schreibt neue Entscheidungen als bestatigte MADR und vergleicht
 Diffs mit den `constraints:` Regeln von Accepted ADRs.
 
+## 5.001 Dokumente im Überblick
+
+Die macOS-App zeigt das fiktive Projekt Northstar mit 5.000 Markdown-Dateien und einer PDF. Die Karten zeigen den aktuellen Status, die Balken die Entscheidungen pro Monat.
+
+![5.001 Dokumente im Überblick](../images/demo-home.png)
+
 ## Erste Schritte
 
 Öffnen Sie nach dem Start [docs/decisions](../decisions/) und suchen Sie nach [ADR-0001](../decisions/0001-record-architecture-decisions.md). Zum Lesen brauchen Sie weder ein KI-Konto noch den Skill.
@@ -49,6 +55,39 @@ Später genügt `npm start` im App-Ordner. Setzen Sie in neuen Terminals zuerst 
 ## Oberfläche
 
 **Settings → Language** · Die Oberfläche bietet Englisch und Koreanisch. Mit **?** öffnen Sie die Einführung erneut.
+
+### Im Text suchen
+
+Die Suche nach `idempotency key` findet drei Markdown-Dateien und eine PDF. Öffnen Sie die Zahlungsentscheidung, um direkt zum Absatz über den Schutz vor Doppelabbuchungen zu springen.
+
+![Im Text suchen](../images/demo-search.png)
+
+<details>
+<summary>Module vergleichen</summary>
+
+Unter Modules verbinden Linien die expliziten Verweise zwischen Modulen wie Zahlungen und Bestellungen.
+
+![Module vergleichen](../images/demo-modules.png)
+
+</details>
+
+<details>
+<summary>Belege nachverfolgen</summary>
+
+Related decisions zeigt sechs direkt mit ADR-0001 verknüpfte Dokumente, darunter den Testbericht.
+
+![Belege nachverfolgen](../images/demo-links.png)
+
+</details>
+
+<details>
+<summary>PDF-Treffer öffnen</summary>
+
+Die Suche nach `original charge ID` öffnet Seite 2 des Berichts. Drei Anfragen führten zu einer Abbuchung.
+
+![PDF-Treffer öffnen](../images/demo-pdf.png)
+
+</details>
 
 |Bereich|Bedienung|
 |---|---|
